@@ -1,0 +1,176 @@
+{
+  "theme": "light",
+  "design_philosophy": "Awwwards Site-of-the-Day level luxury festive design. The art direction relies on editorial elegance, high-contrast serif typography, generous white space (Swiss-inspired margins but with ornate Indian wedding warmth), and purposeful motion. 'Golden Decor' is positioned not just as a vendor, but as a premium curator of experiences. The aesthetic blends Pearl White, Antique Gold, and pops of vibrant festive colors (Marigold, Fuchsia, Emerald) used strategically. Layout features strong asymmetry, overlapping frames, and cinematic full-screen moments.",
+  "colors": {
+    "background": {
+      "primary": "#FCFBF8",
+      "secondary": "#F3F1EC",
+      "dark_section": "#0D0C0A"
+    },
+    "text": {
+      "primary": "#1A1918",
+      "secondary": "#5C5A56",
+      "inverse": "#FCFBF8",
+      "gold": "#C5A059"
+    },
+    "brand": {
+      "gold_primary": "#C5A059",
+      "gold_light": "#EAD39C",
+      "marigold": "#F0941F",
+      "fuchsia": "#C51F5D",
+      "emerald": "#1E5945"
+    },
+    "ui": {
+      "border": "#E6E2D6",
+      "glass_bg": "rgba(252, 251, 248, 0.7)",
+      "glass_border": "rgba(197, 160, 89, 0.2)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cormorant Garamond', serif",
+      "body": "'Manrope', sans-serif",
+      "accent": "'Bodoni Moda', serif"
+    },
+    "scales": {
+      "h1": "text-5xl sm:text-7xl lg:text-[7rem] leading-none tracking-tighter",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight",
+      "h3": "text-2xl sm:text-3xl lg:text-4xl leading-snug",
+      "h4": "text-xl sm:text-2xl",
+      "body": "text-base sm:text-lg leading-relaxed",
+      "overline": "text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold"
+    },
+    "rules": {
+      "headings": "Mix font-light and font-medium. Use italic for specific words in headings to create an editorial, romantic feel (e.g., 'Golden *Decor*').",
+      "body": "Keep body text clean and highly readable.",
+      "alignment": "Avoid center alignment for large text blocks. Opt for strong left alignment with offset grids."
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "subtle": "shadow-[0_10px_40px_rgba(0,0,0,0.03)]",
+      "glow": "shadow-[0_0_30px_rgba(197,160,89,0.15)]"
+    },
+    "borders": {
+      "delicate": "border border-[#E6E2D6]",
+      "gold": "border border-[#C5A059]"
+    },
+    "radius": {
+      "elegant": "rounded-2xl",
+      "pill": "rounded-full",
+      "arch": "rounded-t-full"
+    },
+    "textures": {
+      "noise": "Apply a very subtle SVG noise overlay fixed to the background to remove digital flatness (opacity 2%)."
+    }
+  },
+  "layouts": {
+    "spacing": {
+      "section_y": "py-24 sm:py-32 lg:py-40",
+      "section_x": "px-6 sm:px-12 lg:px-24",
+      "gap_large": "gap-16 sm:gap-24 lg:gap-32"
+    },
+    "grid": {
+      "bento_gallery": "grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8",
+      "services": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    }
+  },
+  "motion": {
+    "scroll": "MUST use Lenis for smooth scrolling. It provides the premium momentum needed for this art direction.",
+    "reveal": "Framer Motion line-by-line text reveal on scroll (`clip-path: inset(0 0 100% 0)` animating to `0 0 0 0` or `y: 100%` inside overflow-hidden wrappers).",
+    "parallax": "Apply slight y-axis translation on images as the user scrolls past them to create depth (especially in the gallery).",
+    "hover": "Images should scale up slightly (scale: 1.05) inside their overflow-hidden containers on hover. Buttons should have a subtle background fill transition."
+  },
+  "sections": [
+    {
+      "name": "Navigation",
+      "description": "Glassmorphism sticky header. Transparent background initially, turns into a frosted glass (`backdrop-blur-xl bg-[#FCFBF8]/80 border-b border-[#E6E2D6]`) on scroll. Logo on left (Typography-based: 'Golden Decor' in Cormorant Garamond), clean links in the center, and a 'Let's Talk' pill button on right."
+    },
+    {
+      "name": "Kinetic Hero",
+      "description": "Massive typography 'CRAFTING EVERLASTING MEMORIES'. The word 'MEMORIES' should be replaced by a running video or a looping image inside a pill-shaped mask inline with the text. A masked line-by-line reveal animation on load. Down at the bottom, an editorial marquee slowly scrolls: 'MANGALURU • VALENCIA • LUXURY WEDDINGS • EVENTS •'."
+    },
+    {
+      "name": "Numbered Manifesto (About)",
+      "description": "Dark section (`bg-[#0D0C0A] text-[#FCFBF8]`). 3 Chapters of their philosophy. Large hollow numbers (01, 02, 03). Text is large, spanning 8 columns of a 12-column grid. Left side has a subtle sticky rotating 3D element or a parallax floral image."
+    },
+    {
+      "name": "Services Showcase",
+      "description": "High-end editorial list. Six services: Planning & Coordination, Event Decor, Concept & Designing, Sound & Light, Entertainment, Luxury Cars. Instead of basic cards, use a 'Hover-Reveal' accordion or a dense list where hovering over a service name reveals a gorgeous, clipped photo (arch or pill shape) floating near the cursor."
+    },
+    {
+      "name": "Photo Gallery (The Bento Box)",
+      "description": "Asymmetrical layout. A mix of portrait and landscape images showcasing mandaps, lighting, floral decor, and cars. Use negative space generously. Images must have `overflow-hidden` wrappers with `scale-105 hover:scale-100` transition for a premium feel."
+    },
+    {
+      "name": "Footer & Contact",
+      "description": "Massive contact typography 'LET\\'S CELEBRATE'. Below it, detailed grid: Location (Valencia Church Rd, Mangaluru), Phones (+91 9902310141, +91 8971006663), and social links (WhatsApp, Instagram, Facebook). Include a large floating WhatsApp button (glassy green) fixed to the bottom right of the screen."
+    }
+  ],
+  "components": {
+    "button_primary": "Pill-shaped, dark background (`bg-[#1A1918] text-[#FCFBF8]`), hover transitions to Gold (`hover:bg-[#C5A059]`). No default Shadcn buttons without heavy restyling.",
+    "marquee": "Use `react-fast-marquee`. Font: Manrope, uppercase, tracking-widest, text-sm, text-[#5C5A56].",
+    "whatsapp_fab": "Fixed bottom-right. Glassmorphism circle with a vivid green or gold WhatsApp icon. Dropshadow for depth."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjB3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzg1NTA4ODAzfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Hero / Gallery",
+        "description": "Gold and white floral ceiling wedding setting"
+      },
+      {
+        "url": "https://images.pexels.com/photos/13156145/pexels-photo-13156145.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Gallery - Mandap",
+        "description": "Luxurious wedding stage featuring a floral arch"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjB3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzg1NTA4ODAzfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Services - Event Decor",
+        "description": "A beautifully decorated stage set for a ceremony"
+      },
+      {
+        "url": "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg",
+        "category": "Services - Luxury Cars",
+        "description": "Elegant black luxury car adorned with flowers"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwyfHxzdGFnZSUyMGxpZ2h0aW5nJTIwZXZlbnR8ZW58MHx8fHwxNzg1NTA4ODA0fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Services - Sound & Light",
+        "description": "Stage lighting event"
+      }
+    ],
+    "video_placeholder": "Use a subtle looping background video of floating gold dust or a cinematic slow-pan of a floral arrangement for the hero, or use the images provided inside a framed mask."
+  },
+  "accessibility": {
+    "contrast": "Ensure gold text on white background meets APCA standards (use a slightly darker gold for text `#A37E3A` if necessary, and brighter gold `#C5A059` for decorative borders).",
+    "motion": "Respect `prefers-reduced-motion` for the Lenis scroll and Framer Motion reveals.",
+    "testing": "All interactive elements (links, buttons, accordion toggles) MUST have `data-testid` attributes."
+  },
+  "libraries": {
+    "motion": "framer-motion",
+    "scroll": "@studio-freight/lenis",
+    "marquee": "react-fast-marquee",
+    "icons": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "Do NOT use standard Shadcn cards for the gallery or services. Build custom HTML/Tailwind structures using `div` and `span` for overlapping, organic layouts.",
+    "Implement the Kinetic Hero text as large DOM elements with `overflow: hidden`, and animate the text upwards inside them on mount.",
+    "Use CSS `clip-path` for images to create arch window effects.",
+    "Integrate the actual phone numbers (+91 9902310141, +91 8971006663) and address provided in the footer.",
+    "Ensure the floating WhatsApp button is highly visible but elegant, styled with glassmorphism."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not converge toward generic outputs. Avoid 'AI slop' aesthetics.",
+    "Do not use dark colors as gradients.",
+    "Do not center-align the main app container. Preserve natural reading flow.",
+    "Avoid generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "DO NOT apply universal transitions (e.g., `transition: all`). Target specific properties.",
+    "Every interaction needs micro-animations (hover states, transitions).",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Never use AI assistant emoji characters for icons.",
+    "DO NOT use placeholder image URLs. Use the provided ones."
+  ]
+}
