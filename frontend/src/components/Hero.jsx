@@ -33,6 +33,15 @@ export const Hero = () => {
   const len = HERO_IMAGES.length;
   const touch = useRef({ x: 0, y: 0 });
 
+  // Preload all hero images once for smooth, instant transitions
+  useEffect(() => {
+    HERO_IMAGES.forEach((src) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+    });
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !playing) return;
@@ -80,8 +89,12 @@ export const Hero = () => {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0 h-full w-full object-cover"
+            draggable={false}
+            decoding="async"
+            fetchpriority="high"
+            style={{ willChange: "transform" }}
           />
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />

@@ -1,11 +1,29 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause } from "lucide-react";
 import { VIDEOS } from "../data";
 
 const VideoCard = ({ v, index }) => {
   const ref = useRef(null);
+  const wrapRef = useRef(null);
   const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const toggle = () => {
     const el = ref.current;
@@ -21,6 +39,7 @@ const VideoCard = ({ v, index }) => {
 
   return (
     <motion.div
+      ref={wrapRef}
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -32,13 +51,13 @@ const VideoCard = ({ v, index }) => {
     >
       <video
         ref={ref}
-        src={v.src}
+        src={inView ? v.src : undefined}
         poster={v.poster}
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
