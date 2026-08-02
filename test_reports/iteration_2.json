@@ -1,0 +1,27 @@
+{
+  "summary": "Verified the mobile-only hero overlay readability fix in Hero.jsx. Tested at 390x844 (mobile) and 1440x900 (desktop). Mobile-only overlays (sm:hidden bg-[#FCFBF8]/74 + sm:hidden bg-gradient-to-t from-[#FCFBF8]) render (display:block) at <640px and are hidden (display:none) at desktop. Desktop overlays (hidden sm:block bg-gradient-to-r ...) render only at >=640px. Hero heading 'Crafting everlasting memories', paragraph, Explore Our Craft, Plan Your Event, dots and play/pause are all present at both viewports. Hero <img> loaded with naturalWidth=1080. Slideshow auto-advances (active w-9 dot moved from index 0 -> 1 within ~6s). No horizontal overflow on mobile (scrollWidth=clientWidth=390). No new console errors introduced by this change (only a pre-existing React warning about `fetchpriority` casing on the <img>, unrelated to this fix).",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Hero (mobile 390px)", "issues": ["The dark heading words 'Crafting' and 'memories' are now clearly legible over the softened photo — the stronger uniform light wash works. However the middle italic gold word 'everlasting' (text-gradient-gold on light cream) still has weak contrast where the photo peeks through, because it is gold-on-cream by design. Not caused by this fix but worth noting: consider a slightly darker gold or a subtle text-shadow on <sm to lift it off busier backgrounds."]},
+      {"screen": "Hero (desktop 1440px)", "issues": ["Unchanged — left-to-right cream gradient wash still gives strong legibility on the left column, photo visible on the right. Fix did NOT alter desktop appearance (verified via computed styles: mobile overlays display:none, desktop overlays display:block)."]}
+    ]
+  },
+  "test_report_links": ["/app/.screenshots/hero_mobile.png", "/app/.screenshots/hero_desktop.png"],
+  "action_items": [
+    "(Optional, not part of this task) Improve legibility of the italic gold 'everlasting' word on mobile — either a slightly darker gradient stop, a very light text-shadow, or a small localized wash behind that line.",
+    "(Pre-existing, unrelated) Rename `fetchpriority` prop to `fetchPriority` on the hero <motion.img> in Hero.jsx line 96 to silence a React DOM warning."
+  ],
+  "critical_code_review_comments": [
+    "Mobile overlay fix is implemented exactly as described and behaves correctly at the sm breakpoint boundary (640px).",
+    "The `fetchpriority` attribute (line 96) triggers a React warning on every page load; should be `fetchPriority` (camelCase) to be a valid React DOM prop."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a (skipped per request)", "frontend": "100% for the tested scope" },
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend only site (no backend usage). Mobile <640px hero uses sm:hidden overlays; desktop uses hidden sm:block overlays. Verify via getComputedStyle(display) on the four overlay divs inside [data-testid=hero-slideshow]. Slideshow active dot is identified by class 'w-9' (data-testid hero-slide-dot-N). Pre-existing benign console warning: `fetchpriority` casing on hero <img>."
+}

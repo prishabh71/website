@@ -97,8 +97,12 @@ export const Hero = () => {
             style={{ willChange: "transform" }}
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
+        {/* Desktop wash: elegant left-to-right gradient */}
+        <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
+        <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
+        {/* Mobile wash: stronger, more uniform so full-width text stays readable over the photo */}
+        <div className="absolute inset-0 sm:hidden bg-[#FCFBF8]/74" />
+        <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] via-[#FCFBF8]/45 to-[#FCFBF8]/35" />
       </div>
 
       {/* soft radial festive glow */}
