@@ -100,9 +100,9 @@ export const Hero = () => {
         {/* Desktop wash: elegant left-to-right gradient */}
         <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
         <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
-        {/* Mobile wash: stronger, more uniform so full-width text stays readable over the photo */}
-        <div className="absolute inset-0 sm:hidden bg-[#FCFBF8]/74" />
-        <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] via-[#FCFBF8]/45 to-[#FCFBF8]/35" />
+        {/* Mobile wash: stronger dim + bottom fade so bold text is clearly readable over the photo */}
+        <div className="absolute inset-0 sm:hidden bg-[#FCFBF8]/82" />
+        <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] via-[#FCFBF8]/62 to-[#FCFBF8]/48" />
       </div>
 
       {/* soft radial festive glow */}
@@ -124,7 +124,7 @@ export const Hero = () => {
           </span>
         </motion.div>
 
-        <h1 className="font-heading text-[15vw] font-light leading-[0.86] tracking-tighter text-[#1A1918] sm:text-[13vw] lg:text-[10.5rem]">
+        <h1 className="font-heading text-[15vw] font-semibold leading-[0.86] tracking-tighter text-[#141312] sm:font-light sm:text-[13vw] sm:text-[#1A1918] lg:text-[10.5rem]">
           <Line i={0}>Crafting</Line>
           <Line i={1}>
             <span className="italic text-gradient-gold">everlasting</span>
@@ -145,7 +145,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.9 }}
-            className="max-w-md font-body text-base leading-relaxed text-[#3d3b37] lg:col-span-5 lg:text-lg"
+            className="max-w-md font-body text-base font-medium leading-relaxed text-[#26241f] sm:font-normal sm:text-[#3d3b37] lg:col-span-5 lg:text-lg"
           >
             From the first spark of an idea to the last dance, Golden Decor designs
             immersive celebrations — decor, lighting, entertainment and chauffeured
