@@ -16,51 +16,102 @@ export const SERVICES = [
     no: "01",
     title: "Planning & Coordination",
     desc: "End-to-end orchestration of every ritual and moment, so you live the day instead of managing it.",
+    intro:
+      "Sit back and soak it all in. Our planners map every ritual, vendor and minute into a flawless timeline — so your only job on the big day is to celebrate while we run the show behind the scenes.",
+    waText:
+      "Hi Golden Decor! I'm interested in your Planning & Coordination service. Could you share the details and availability?",
     image:
       "https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-emerald)",
   },
   {
     no: "02",
     title: "Event Decor",
     desc: "Floral ceilings, draped mandaps and tablescapes built to make guests gasp the moment they arrive.",
+    intro:
+      "Floral ceilings, draped mandaps and statement backdrops. We transform any venue into a world your guests will never forget from the very moment they walk in.",
+    waText:
+      "Hi Golden Decor! I'd love to discuss Event Decor for my celebration. What themes and packages do you offer?",
     image:
       "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-fuchsia)",
   },
   {
     no: "03",
     title: "Concept & Designing",
     desc: "A signature narrative and mood board for your celebration, designed around your story and colours.",
+    intro:
+      "Every celebration deserves its own signature. We craft a bespoke theme, colour palette and mood board designed entirely around your story — a look that is unmistakably yours.",
+    waText:
+      "Hi Golden Decor! I want a custom Concept & Design theme for my event. Can we talk through some ideas?",
     image:
       "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+      "https://images.unsplash.com/photo-1478146896981-b80fe463b330?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-marigold)",
   },
   {
     no: "04",
     title: "Sound & Light",
     desc: "Immersive stage lighting, ambient washes and crystal-clear audio engineered for the perfect atmosphere.",
+    intro:
+      "Immersive stage lighting, ambient washes and crystal-clear sound — engineered by our own technicians to set the perfect mood for every entrance, speech and first dance.",
+    waText:
+      "Hi Golden Decor! I'd like details on your Sound & Light setup for my event.",
     image:
       "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-gold)",
   },
   {
     no: "05",
     title: "Entertainment",
     desc: "Live performers, curated music and show-stopping acts that keep every guest on their feet.",
+    intro:
+      "Live performers, curated DJs and show-stopping acts. We program entertainment that keeps every guest — young and old — on their feet from the first beat to the last.",
+    waText:
+      "Hi Golden Decor! I'm looking for Entertainment options for my function. What acts can you arrange?",
     image:
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-fuchsia)",
   },
   {
     no: "06",
     title: "Luxury Cars with Drivers",
     desc: "Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless arrivals.",
+    intro:
+      "Arrive like royalty. Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless, comfortable transfers for you and your family.",
+    waText:
+      "Hi Golden Decor! I'm interested in your Luxury Cars with Drivers. Are they available on my date?",
     image:
       "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
+    ],
     accent: "var(--gd-emerald)",
   },
 ];
+
+export const waLink = (text) =>
+  `https://wa.me/${CONTACT.phonesRaw[0]}?text=${encodeURIComponent(text)}`;
 
 export const GALLERY = [
   {
