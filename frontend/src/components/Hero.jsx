@@ -93,7 +93,7 @@ export const Hero = () => {
             className="absolute inset-0 h-full w-full object-cover"
             draggable={false}
             decoding="async"
-            fetchpriority="high"
+            fetchPriority="high"
             style={{ willChange: "transform" }}
           />
         </AnimatePresence>

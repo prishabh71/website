@@ -68,6 +68,17 @@ html.lenis, html.lenis body { height: auto; }
 
 .arch-clip { clip-path: inset(0 0 0 0 round 999px 999px 12px 12px); }
 
+/* On mobile, render gold accent words as a solid deeper gold for reliable
+   contrast over the hero photos (gradient-clipped text can wash out). */
+@media (max-width: 639px) {
+  .text-gradient-gold {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #9A7526;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
