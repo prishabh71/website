@@ -1,0 +1,40 @@
+{
+  "summary": "Verified the hero mobile-readability fix (Tailwind bg-[#hex]/NN transparent-compile bug resolved by using explicit rgba arbitrary values). Tested at real mobile (390x844) and desktop (1440x900) viewports.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "assertions_verified": {
+    "mobile_paragraph_backgroundColor": "rgba(252, 251, 248, 0.78) PASS",
+    "mobile_paragraph_padding": "12px vertical / 16px horizontal PASS",
+    "mobile_paragraph_borderRadius": "16px PASS",
+    "mobile_paragraph_fontWeight": "500 PASS",
+    "mobile_paragraph_color": "rgb(32, 30, 26) PASS",
+    "mobile_paragraph_backdropFilter": "blur(2px) PASS",
+    "mobile_hero_overlay_backgroundColor": "rgba(252, 251, 248, 0.82) PASS (sm:hidden div inside hero-slideshow)",
+    "mobile_hero_img_loaded": "naturalWidth=1080, src=/hero/h1b.jpeg PASS",
+    "desktop_paragraph_backgroundColor": "rgba(0,0,0,0) transparent PASS",
+    "desktop_paragraph_padding": "0px all sides PASS",
+    "desktop_paragraph_fontWeight": "400 PASS",
+    "desktop_paragraph_color": "rgb(61, 59, 55) PASS",
+    "h1_fontWeight_mobile": "600 PASS",
+    "h1_fontWeight_desktop": "300 PASS",
+    "no_horizontal_overflow_mobile": "scrollWidth=clientWidth=390 PASS",
+    "slideshow_auto_advance": "active dot with 'w-9' moved from index 1 -> 2 within 7s PASS",
+    "playpause_button_present": "PASS (data-testid=hero-slide-playpause found and clickable)"
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: hero-slide-playpause aria-label remained 'Pause slideshow' after click — expected it to toggle to 'Play slideshow' when paused. Consider syncing aria-label to isPlaying state for a11y. (Non-blocking, does not affect this fix.)"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "skipped", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Hero mobile readability fix fully verified. Mobile paragraph now uses rgba(252,251,248,0.78) frosted panel with 12/16px padding, 16px radius, medium weight, dark text — very readable over the hero image. Desktop unchanged (transparent, no panel). Auto-advance and slideshow still work. Only cosmetic nit: playpause aria-label doesn't toggle — flagged but unrelated to this task.",
+  "rca of the issue": "Previous root-cause (Tailwind class of form bg-[#FCFBF8]/NN compiled to transparent in this project) is confirmed fixed by switching both the mobile overlay and mobile paragraph background to explicit rgba() arbitrary values. Both computed styles now return the intended non-transparent cream tones."
+}
