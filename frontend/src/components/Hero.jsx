@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "react-fast-marquee";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_IMAGES, CONTACT } from "../data";
 
 const line = {
@@ -20,41 +20,57 @@ const Line = ({ children, i }) => (
   </span>
 );
 
-const HeroSlideshow = () => {
+const slideVariants = {
+  enter: (dir) => ({ x: dir >= 0 ? "100%" : "-100%" }),
+  center: { x: "0%" },
+  exit: (dir) => ({ x: dir >= 0 ? "-100%" : "100%" }),
+};
+
+export const Hero = () => {
   const [idx, setIdx] = useState(0);
+  const [dir, setDir] = useState(1);
+  const len = HERO_IMAGES.length;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
-    const t = setInterval(() => setIdx((v) => (v + 1) % HERO_IMAGES.length), 5000);
-    return () => clearInterval(t);
-  }, []);
+    const t = setTimeout(() => {
+      setDir(1);
+      setIdx((v) => (v + 1) % len);
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [idx, len]);
 
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
-      <AnimatePresence initial={false} mode="sync">
-        <motion.img
-          key={idx}
-          src={HERO_IMAGES[idx]}
-          alt=""
-          initial={{ x: "100%" }}
-          animate={{ x: "0%" }}
-          exit={{ x: "-100%" }}
-          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </AnimatePresence>
-      {/* Lighter festive wash so photos stay prominent while keeping text readable */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
-    </div>
-  );
-};
+  const go = (delta) => {
+    setDir(delta);
+    setIdx((v) => (v + delta + len) % len);
+  };
+  const goTo = (i) => {
+    setDir(i >= idx ? 1 : -1);
+    setIdx(i);
+  };
 
-export const Hero = () => {
   return (
     <section id="top" className="relative min-h-screen w-full overflow-hidden pt-28">
-      <HeroSlideshow />
+      {/* Slideshow background */}
+      <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
+        <AnimatePresence initial={false} custom={dir} mode="sync">
+          <motion.img
+            key={idx}
+            src={HERO_IMAGES[idx]}
+            alt=""
+            custom={dir}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
+      </div>
 
       {/* soft radial festive glow */}
       <div
@@ -127,10 +143,45 @@ export const Hero = () => {
             </a>
           </motion.div>
         </div>
+
+        {/* Slide controls */}
+        <div className="mt-12 flex items-center justify-between">
+          <div className="flex items-center gap-2" data-testid="hero-slide-dots">
+            {HERO_IMAGES.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                data-testid={`hero-slide-dot-${i}`}
+                aria-label={`Go to slide ${i + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === idx ? "w-9 bg-[#C5A059]" : "w-2 bg-[#1A1918]/25 hover:bg-[#C5A059]/60"
+                }`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => go(-1)}
+              data-testid="hero-slide-prev"
+              aria-label="Previous photo"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#1A1918]/20 bg-[#FCFBF8]/70 text-[#1A1918] backdrop-blur-sm transition-colors duration-300 hover:border-[#C5A059] hover:text-[#A37E3A]"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              onClick={() => go(1)}
+              data-testid="hero-slide-next"
+              aria-label="Next photo"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1918] text-[#FCFBF8] transition-colors duration-300 hover:bg-[#C5A059] hover:text-[#0D0C0A]"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Editorial marquee */}
-      <div className="relative z-10 mt-16 border-y border-[#E6E2D6] bg-[#F3F1EC]/70 py-5 backdrop-blur-sm lg:mt-24">
+      <div className="relative z-10 mt-14 border-y border-[#E6E2D6] bg-[#F3F1EC]/70 py-5 backdrop-blur-sm lg:mt-20">
         <Marquee speed={45} gradient={false} autoFill>
           {["Mangaluru", "Valencia", "Luxury Weddings", "Event Decor", "Sound & Light", "Entertainment", "Chauffeured Cars"].map(
             (t, i) => (

@@ -140,9 +140,14 @@ export const Services = () => {
                     {s.no} · Golden Decor
                   </span>
                 </div>
-                <div className="col-span-2 h-32 overflow-hidden sm:h-36">
-                  <img src={s.images[1]} alt={s.title} className="h-full w-full object-cover" />
-                </div>
+                {s.images.slice(1).map((im, k) => (
+                  <div
+                    key={k}
+                    className={`overflow-hidden ${s.images.length - 1 === 1 ? "col-span-2 h-32 sm:h-36" : "col-span-1 h-28 sm:h-32"}`}
+                  >
+                    <img src={im} alt={s.title} loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                ))}
               </div>
 
               {/* Body */}

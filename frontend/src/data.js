@@ -39,6 +39,8 @@ export const SERVICES = [
     image:
       "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
     images: [
+      "/decor/maroon.webp",
+      "/decor/palm.jpeg",
       "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
       "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
     ],
@@ -149,6 +151,18 @@ export const GALLERY = [
     label: "Tablescapes",
     span: "md:col-span-4",
     h: "h-[320px]",
+  },
+  {
+    src: "/decor/maroon.webp",
+    label: "Mehndi Backdrop",
+    span: "md:col-span-6",
+    h: "h-[520px]",
+  },
+  {
+    src: "/decor/palm.jpeg",
+    label: "Backwater Mandap",
+    span: "md:col-span-6",
+    h: "h-[520px]",
   },
 ];
 
