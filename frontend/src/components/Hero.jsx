@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowDownRight } from "lucide-react";
-import { HERO_VIDEO, HERO_IMAGES, CONTACT } from "../data";
+import { HERO_IMAGES, CONTACT } from "../data";
 
 const line = {
   hidden: { y: "110%" },
@@ -32,21 +32,21 @@ const HeroSlideshow = () => {
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
-      <AnimatePresence mode="sync">
+      <AnimatePresence initial={false} mode="sync">
         <motion.img
           key={idx}
           src={HERO_IMAGES[idx]}
           alt=""
-          initial={{ opacity: 0, scale: 1.12 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ opacity: { duration: 1.6, ease: "easeInOut" }, scale: { duration: 6, ease: "linear" } }}
+          initial={{ x: "100%" }}
+          animate={{ x: "0%" }}
+          exit={{ x: "-100%" }}
+          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
           className="absolute inset-0 h-full w-full object-cover"
         />
       </AnimatePresence>
-      {/* Light festive wash to keep dark text readable */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/95 via-[#FCFBF8]/78 to-[#FCFBF8]/45" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-[#FCFBF8]/30" />
+      {/* Lighter festive wash so photos stay prominent while keeping text readable */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
     </div>
   );
 };
@@ -58,7 +58,7 @@ export const Hero = () => {
 
       {/* soft radial festive glow */}
       <div
-        className="pointer-events-none absolute -right-40 top-10 z-0 h-[560px] w-[560px] rounded-full opacity-40 blur-[120px]"
+        className="pointer-events-none absolute -right-40 top-10 z-0 h-[560px] w-[560px] rounded-full opacity-30 blur-[120px]"
         style={{ background: "radial-gradient(circle, #EAD39C 0%, rgba(240,148,31,0.25) 45%, transparent 70%)" }}
       />
 
@@ -77,32 +77,9 @@ export const Hero = () => {
 
         <h1 className="font-heading text-[15vw] font-light leading-[0.86] tracking-tighter text-[#1A1918] sm:text-[13vw] lg:text-[10.5rem]">
           <Line i={0}>Crafting</Line>
-
-          <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Line i={1}>
-              <span className="italic text-gradient-gold">everlasting</span>
-            </Line>
-            {/* video inside inline pill mask */}
-            <motion.span
-              initial={{ scale: 0.6, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 1.1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative inline-block h-[10vw] w-[26vw] shrink-0 overflow-hidden rounded-full border border-[#C5A059]/40 align-middle shadow-[0_10px_40px_rgba(0,0,0,0.12)] lg:h-[7rem] lg:w-[19rem]"
-            >
-              <video
-                data-testid="hero-inline-video"
-                src={HERO_VIDEO}
-                poster="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="h-full w-full object-cover"
-              />
-            </motion.span>
-          </span>
-
+          <Line i={1}>
+            <span className="italic text-gradient-gold">everlasting</span>
+          </Line>
           <Line i={2}>
             <span className="flex items-end gap-4">
               memories
