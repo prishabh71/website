@@ -29,17 +29,18 @@ const slideVariants = {
 export const Hero = () => {
   const [idx, setIdx] = useState(0);
   const [dir, setDir] = useState(1);
+  const [paused, setPaused] = useState(false);
   const len = HERO_IMAGES.length;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || paused) return;
     const t = setTimeout(() => {
       setDir(1);
       setIdx((v) => (v + 1) % len);
     }, 5000);
     return () => clearTimeout(t);
-  }, [idx, len]);
+  }, [idx, len, paused]);
 
   const go = (delta) => {
     setDir(delta);
@@ -51,7 +52,12 @@ export const Hero = () => {
   };
 
   return (
-    <section id="top" className="relative min-h-screen w-full overflow-hidden pt-28">
+    <section
+      id="top"
+      className="relative min-h-screen w-full overflow-hidden pt-28"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       {/* Slideshow background */}
       <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
         <AnimatePresence initial={false} custom={dir} mode="sync">

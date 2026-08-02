@@ -39,9 +39,7 @@ export const SERVICES = [
     image:
       "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
     images: [
-      "/decor/maroon.webp",
       "/decor/palm.jpeg",
-      "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
       "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
     ],
     accent: "var(--gd-fuchsia)",
