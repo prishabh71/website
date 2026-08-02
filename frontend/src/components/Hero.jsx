@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "react-fast-marquee";
-import { ArrowDownRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDownRight, Play, Pause } from "lucide-react";
 import { HERO_IMAGES, CONTACT } from "../data";
 
 const line = {
@@ -29,18 +29,28 @@ const slideVariants = {
 export const Hero = () => {
   const [idx, setIdx] = useState(0);
   const [dir, setDir] = useState(1);
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const len = HERO_IMAGES.length;
+  const touch = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || paused) return;
+    if (reduce || !playing) return;
     const t = setTimeout(() => {
       setDir(1);
       setIdx((v) => (v + 1) % len);
     }, 5000);
     return () => clearTimeout(t);
-  }, [idx, len, paused]);
+  }, [idx, len, playing]);
+
+  const onTouchStart = (e) => {
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e) => {
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  };
 
   const go = (delta) => {
     setDir(delta);
@@ -55,8 +65,8 @@ export const Hero = () => {
     <section
       id="top"
       className="relative min-h-screen w-full overflow-hidden pt-28"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {/* Slideshow background */}
       <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
@@ -167,20 +177,12 @@ export const Hero = () => {
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={() => go(-1)}
-              data-testid="hero-slide-prev"
-              aria-label="Previous photo"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#1A1918]/20 bg-[#FCFBF8]/70 text-[#1A1918] backdrop-blur-sm transition-colors duration-300 hover:border-[#C5A059] hover:text-[#A37E3A]"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              onClick={() => go(1)}
-              data-testid="hero-slide-next"
-              aria-label="Next photo"
+              onClick={() => setPlaying((p) => !p)}
+              data-testid="hero-slide-playpause"
+              aria-label={playing ? "Pause slideshow" : "Play slideshow"}
               className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1918] text-[#FCFBF8] transition-colors duration-300 hover:bg-[#C5A059] hover:text-[#0D0C0A]"
             >
-              <ChevronRight size={18} />
+              {playing ? <Pause size={16} /> : <Play size={16} />}
             </button>
           </div>
         </div>
