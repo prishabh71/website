@@ -177,3 +177,11 @@ export const VIDEOS = [
 ];
 
 export const HERO_VIDEO = "/videos/candles.mp4";
+
+export const HERO_IMAGES = [
+  "/hero/h3.jpeg",
+  "/hero/h1.jpeg",
+  "/hero/h5.webp",
+  "/hero/h2.jpeg",
+  "/hero/h4.webp",
+];

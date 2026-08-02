@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowDownRight } from "lucide-react";
-import { HERO_VIDEO, CONTACT } from "../data";
+import { HERO_VIDEO, HERO_IMAGES, CONTACT } from "../data";
 
 const line = {
   hidden: { y: "110%" },
@@ -19,12 +20,45 @@ const Line = ({ children, i }) => (
   </span>
 );
 
+const HeroSlideshow = () => {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const t = setInterval(() => setIdx((v) => (v + 1) % HERO_IMAGES.length), 5000);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-0 overflow-hidden" data-testid="hero-slideshow" aria-hidden="true">
+      <AnimatePresence mode="sync">
+        <motion.img
+          key={idx}
+          src={HERO_IMAGES[idx]}
+          alt=""
+          initial={{ opacity: 0, scale: 1.12 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ opacity: { duration: 1.6, ease: "easeInOut" }, scale: { duration: 6, ease: "linear" } }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </AnimatePresence>
+      {/* Light festive wash to keep dark text readable */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF8]/95 via-[#FCFBF8]/78 to-[#FCFBF8]/45" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#FCFBF8] via-transparent to-[#FCFBF8]/30" />
+    </div>
+  );
+};
+
 export const Hero = () => {
   return (
     <section id="top" className="relative min-h-screen w-full overflow-hidden pt-28">
+      <HeroSlideshow />
+
       {/* soft radial festive glow */}
       <div
-        className="pointer-events-none absolute -right-40 top-10 h-[560px] w-[560px] rounded-full opacity-40 blur-[120px]"
+        className="pointer-events-none absolute -right-40 top-10 z-0 h-[560px] w-[560px] rounded-full opacity-40 blur-[120px]"
         style={{ background: "radial-gradient(circle, #EAD39C 0%, rgba(240,148,31,0.25) 45%, transparent 70%)" }}
       />
 
@@ -53,7 +87,7 @@ export const Hero = () => {
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 1.1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative inline-block h-[10vw] w-[26vw] shrink-0 overflow-hidden rounded-full border border-[#C5A059]/40 align-middle lg:h-[7rem] lg:w-[19rem]"
+              className="relative inline-block h-[10vw] w-[26vw] shrink-0 overflow-hidden rounded-full border border-[#C5A059]/40 align-middle shadow-[0_10px_40px_rgba(0,0,0,0.12)] lg:h-[7rem] lg:w-[19rem]"
             >
               <video
                 data-testid="hero-inline-video"
@@ -85,7 +119,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.9 }}
-            className="max-w-md font-body text-base leading-relaxed text-[#5C5A56] lg:col-span-5 lg:text-lg"
+            className="max-w-md font-body text-base leading-relaxed text-[#3d3b37] lg:col-span-5 lg:text-lg"
           >
             From the first spark of an idea to the last dance, Golden Decor designs
             immersive celebrations — decor, lighting, entertainment and chauffeured
@@ -110,7 +144,7 @@ export const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               data-testid="hero-plan-btn"
-              className="rounded-full border border-[#1A1918]/20 px-8 py-4 font-body text-sm font-medium text-[#1A1918] transition-colors duration-300 hover:border-[#C5A059] hover:text-[#A37E3A]"
+              className="rounded-full border border-[#1A1918]/25 bg-[#FCFBF8]/60 px-8 py-4 font-body text-sm font-medium text-[#1A1918] backdrop-blur-sm transition-colors duration-300 hover:border-[#C5A059] hover:text-[#A37E3A]"
             >
               Plan Your Event
             </a>
@@ -119,7 +153,7 @@ export const Hero = () => {
       </div>
 
       {/* Editorial marquee */}
-      <div className="relative z-10 mt-16 border-y border-[#E6E2D6] bg-[#F3F1EC]/60 py-5 lg:mt-24">
+      <div className="relative z-10 mt-16 border-y border-[#E6E2D6] bg-[#F3F1EC]/70 py-5 backdrop-blur-sm lg:mt-24">
         <Marquee speed={45} gradient={false} autoFill>
           {["Mangaluru", "Valencia", "Luxury Weddings", "Event Decor", "Sound & Light", "Entertainment", "Chauffeured Cars"].map(
             (t, i) => (
