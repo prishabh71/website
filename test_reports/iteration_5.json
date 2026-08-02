@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only re-test of hero paragraph mobile-readability fix. Mobile viewport (390x844) and desktop viewport (1440x900) were verified against spec. All expected styles applied EXCEPT the mobile paragraph's semi-opaque cream background-color: `bg-[#FCFBF8]/72` compiles to rgba(0,0,0,0). Padding (12px/16px), border-radius (16px), font-weight 500, color rgb(32,30,26), backdrop-filter blur(2px) all correct on mobile. Desktop paragraph: transparent bg, 0 padding, font-weight 400, color rgb(61,59,55) — matches spec. Regressions clean: h1 weight 600 mobile / 300 desktop, slideshow auto-advances (dot-0 to dot-1 in ~7s), play/pause button (data-testid=hero-slide-playpause) toggles, no horizontal overflow, no console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Hero.jsx paragraph (mobile)",
+        "issue": "Tailwind arbitrary-hex with opacity modifier `bg-[#FCFBF8]/72` does NOT emit a background-color rule — computed backgroundColor is rgba(0,0,0,0). Required semi-opaque cream frosted panel therefore is NOT rendered on mobile. Text is still legible only because a separate full-hero gradient overlay (line 105 `from-[#FCFBF8]`) creates a strong cream wash — but the intended per-paragraph frosted panel effect specified in the requirements is missing. Same issue also affects the mobile full-hero overlay (line 104: `bg-[#FCFBF8]/82` also computes to transparent).",
+        "selector": "p.max-w-md.rounded-2xl (Hero.jsx line 148)",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/hero_mobile.png", "/app/test_reports/hero_desktop.png"],
+  "action_items": [
+    "Fix Tailwind arbitrary color-with-opacity syntax in Hero.jsx. Replace `bg-[#FCFBF8]/72` with an explicitly-encoded arbitrary rgba value that this project's Tailwind version supports, e.g. `bg-[rgba(252,251,248,0.72)]`. Same fix needed on line 104 (`bg-[#FCFBF8]/82` -> `bg-[rgba(252,251,248,0.82)]`) so the mobile hero overlay actually renders as intended.",
+    "After fix, re-verify computed backgroundColor on mobile paragraph is `rgba(252, 251, 248, 0.72)` (or equivalent non-transparent value)."
+  ],
+  "critical_code_review_comments": [
+    "Hero.jsx uses several `bg-[#HEX]/NN` and `from-[#HEX]/NN` classes; the standalone `bg-[#HEX]/NN` form is silently failing to compile in this codebase's Tailwind setup while gradient stops like `from-[#HEX]` (no opacity) and gradient `to-[#HEX]/NN` do resolve. Prefer explicit `bg-[rgba(...)]` or configure the color in tailwind.config.js theme to make opacity modifiers work reliably."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "80%"},
+  "seed_data_creation": "",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend URL: https://luxury-event-decor-1.preview.emergentagent.com . Mobile test at 390x844, desktop at 1440x900. Paragraph selector: locate <p> containing 'From the first spark'. Check computed backgroundColor — must be non-transparent semi-opaque cream on mobile (alpha ~0.72) and transparent on desktop. All other styles + regressions currently pass.",
+  "rca of the issue": "In Hero.jsx line 148 the class `bg-[#FCFBF8]/72` is intended to render a 72%-opacity cream background. In this project's Tailwind pipeline this arbitrary-hex + opacity-modifier combination is not being converted to a `background-color: rgb(252 251 248 / 0.72)` rule — the element receives the class but computed style is rgba(0,0,0,0). Reproduction: open mobile (<640px) hero, inspect the paragraph — no cream panel visible; DevTools shows classList intact but no matching CSS rule. Mitigation: switch to `bg-[rgba(252,251,248,0.72)]` (explicit rgba arbitrary value) OR register #FCFBF8 as a named color in tailwind.config.js so the opacity modifier is supported. Same fix required for the mobile overlay div on line 104."
+}

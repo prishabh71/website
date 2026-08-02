@@ -145,7 +145,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.9 }}
-            className="max-w-md font-body text-base font-medium leading-relaxed text-[#26241f] sm:font-normal sm:text-[#3d3b37] lg:col-span-5 lg:text-lg"
+            className="max-w-md rounded-2xl bg-[#FCFBF8]/72 px-4 py-3 font-body text-base font-medium leading-relaxed text-[#201e1a] backdrop-blur-[2px] sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:font-normal sm:text-[#3d3b37] sm:backdrop-blur-none lg:col-span-5 lg:text-lg"
           >
             From the first spark of an idea to the last dance, Golden Decor designs
             immersive celebrations — decor, lighting, entertainment and chauffeured
