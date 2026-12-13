@@ -1,4 +1,4 @@
-// Keep the full frame in the gallery and use lighter copies for smaller displays.
+// The gallery and the image sitemap share this list of full-size photos.
 const photo = (src, label, width, height, preview = src) => ({
   src, label, width, height, preview,
 });

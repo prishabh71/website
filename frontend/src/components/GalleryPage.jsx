@@ -61,7 +61,6 @@ export function GalleryPage() {
 
   useEffect(() => {
     document.title = "Photo Gallery | Golden Decor";
-    document.querySelector('link[rel="canonical"]').href = "https://goldendecorwedding.com/gallery/";
     const onChange = () => {
       setPhoto(null);
       setFilter(currentFilter());
