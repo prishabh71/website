@@ -1,45 +1,37 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-
 const CHAPTERS = [
   {
     no: "01",
-    title: "We design feelings, not just venues.",
-    body: "Every celebration begins with a story. We translate your emotions, culture and dreams into a cohesive visual language — from the palette to the smallest floral detail.",
+    title: "Start with your traditions.",
+    body: "Tell us about your rituals, your favourite colours and the people who will join you on stage. We use those details to plan the seating, the flowers and the way you’ll make your entrance.",
   },
   {
     no: "02",
-    title: "Obsessed with the details you never notice.",
-    body: "The tilt of a candle, the warmth of a spotlight, the exact moment the music swells. Our teams sweat the invisible so your guests only feel the magic.",
+    title: "Make the most of the view.",
+    body: "A seaside mandap can frame the horizon with a few stems of white flowers. In a large hall, a canopy of warm lights can bring the tables and stage together. We design around the space you’ve chosen.",
   },
   {
     no: "03",
-    title: "One team, the entire experience.",
-    body: "Planning, decor, lighting, entertainment and luxury transport — orchestrated under one roof. No juggling vendors, only a single flawless day that feels effortless.",
+    title: "Plan the changes between events.",
+    body: "As the ceremony gives way to the reception, our team coordinates the flowers, sound checks, lighting and car arrivals. Your family knows where to be and when to be there.",
   },
 ];
 
 export const Manifesto = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 25]);
-
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden bg-[#0D0C0A] py-24 text-[#FCFBF8] sm:py-32 lg:py-40">
+    <section id="about" className="relative overflow-hidden bg-[#0D0C0A] py-24 text-[#FCFBF8] sm:py-32 lg:py-40">
       <div className="mx-auto max-w-[1500px] px-6 sm:px-12 lg:px-16">
         <div className="mb-16 flex items-center gap-4">
           <span className="h-px w-14 bg-[#C5A059]" />
-          <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#C5A059]">
-            Our Philosophy
-          </span>
+          <h2 className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#C5A059]">
+            How Golden Decor plans your wedding
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
           {/* Sticky rotating ornament */}
           <div className="relative hidden lg:col-span-4 lg:block">
             <div className="sticky top-32">
-              <motion.div style={{ y, rotate }} className="relative">
+              <div className="gd-ornament relative">
                 <svg viewBox="0 0 240 240" className="h-72 w-72">
                   <defs>
                     <linearGradient id="mgold" x1="0" y1="0" x2="1" y2="1">
@@ -63,7 +55,7 @@ export const Manifesto = () => {
                   ))}
                   <circle cx="120" cy="120" r="12" fill="url(#mgold)" />
                 </svg>
-              </motion.div>
+              </div>
               <p className="mt-10 max-w-xs font-heading text-2xl italic leading-snug text-[#EAD39C]">
                 “A celebration should feel like a memory even while it&apos;s happening.”
               </p>
@@ -72,12 +64,9 @@ export const Manifesto = () => {
 
           <div className="lg:col-span-8">
             {CHAPTERS.map((c, i) => (
-              <motion.div
+              <div
                 key={c.no}
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                data-reveal=""
                 data-testid={`manifesto-chapter-${c.no}`}
                 className={`flex flex-col gap-6 border-t border-[#FCFBF8]/12 py-12 md:flex-row md:gap-12 ${
                   i === CHAPTERS.length - 1 ? "border-b" : ""
@@ -94,7 +83,7 @@ export const Manifesto = () => {
                     {c.body}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

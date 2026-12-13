@@ -1,4 +1,4 @@
-import { photos } from "./photos";
+import { photos } from "./photos.mjs";
 
 export const CONTACT = {
   phones: ["+91 99023 10141", "+91 89710 06663"],
@@ -10,6 +10,7 @@ export const CONTACT = {
   instagramHandle: "@golden_decor_wedding",
   facebook: "https://www.facebook.com/people/golden-Decor/100054295100758/",
   whatsapp: "https://wa.me/919902310141?text=Hi%20Golden%20Decor%2C%20I%27d%20love%20to%20plan%20an%20event%20with%20you.",
+  googleBusiness: "https://share.google/KaTddiM9f5IS1Ys3s",
   maps: "https://www.google.com/maps/search/?api=1&query=Valencia+Church+Rd+Kankanady+Mangaluru",
 };
 
@@ -17,7 +18,7 @@ export const SERVICES = [
   {
     no: "01",
     title: "Planning & Coordination",
-    desc: "End-to-end orchestration of every ritual and moment, so you live the day instead of managing it.",
+    desc: "We coordinate the ceremony, reception and vendor timings, from the first delivery to the last guest departure.",
     intro:
       "Sit back and soak it all in. Our planners map every ritual, vendor and minute into a flawless timeline — so your only job on the big day is to celebrate while we run the show behind the scenes.",
     waText:
@@ -28,7 +29,7 @@ export const SERVICES = [
   {
     no: "02",
     title: "Event Decor",
-    desc: "Floral ceilings, draped mandaps and tablescapes built to make guests gasp the moment they arrive.",
+    desc: "Choose flowers, mandap drapes, stage backdrops and table settings that suit your venue and guest count.",
     intro:
       "Floral ceilings, draped mandaps and statement backdrops. We transform any venue into a world your guests will never forget from the very moment they walk in.",
     waText:
@@ -39,7 +40,7 @@ export const SERVICES = [
   {
     no: "03",
     title: "Concept & Designing",
-    desc: "A signature narrative and mood board for your celebration, designed around your story and colours.",
+    desc: "A mood board brings together your colours, fabrics and flowers so you can picture each part of the celebration.",
     intro:
       "Every celebration deserves its own signature. We craft a bespoke theme, colour palette and mood board designed entirely around your story — a look that is unmistakably yours.",
     waText:
@@ -50,7 +51,7 @@ export const SERVICES = [
   {
     no: "04",
     title: "Sound & Light",
-    desc: "Immersive stage lighting, ambient washes and crystal-clear audio engineered for the perfect atmosphere.",
+    desc: "We plan microphones, music and lighting for the mandap, entrances, speeches and dance floor.",
     intro:
       "Immersive stage lighting, ambient washes and crystal-clear sound — engineered by our own technicians to set the perfect mood for every entrance, speech and first dance.",
     waText:
@@ -61,7 +62,7 @@ export const SERVICES = [
   {
     no: "05",
     title: "Entertainment",
-    desc: "Live performers, curated music and show-stopping acts that keep every guest on their feet.",
+    desc: "Choose a DJ or live musicians and plan set times around the ceremony, dinner and your first dance.",
     intro:
       "Live performers, curated DJs and show-stopping acts. We program entertainment that keeps every guest — young and old — on their feet from the first beat to the last.",
     waText:
@@ -72,7 +73,7 @@ export const SERVICES = [
   {
     no: "06",
     title: "Luxury Cars with Drivers",
-    desc: "Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless arrivals.",
+    desc: "Arrange chauffeured cars for wedding arrivals, with floral details to match the ceremony.",
     intro:
       "Arrive like royalty. Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless, comfortable transfers for you and your family.",
     waText:
@@ -100,17 +101,17 @@ export const VIDEOS = [
   },
   {
     src: "/videos/bouquet.mp4",
-    poster: photos.garden.src,
+    poster: photos.garden.preview,
     title: "Floral Detailing",
     tag: "Concept",
   },
 ];
 
 export const HERO_IMAGES = [
-  photos.beachfront.src,
-  photos.garden.src,
-  photos.ivory.src,
-  photos.seafront.src,
-  photos.courtyard.src,
-  "/hero/h4.webp",
+  photos.beachfront,
+  photos.garden,
+  photos.ivory,
+  photos.seafront,
+  photos.courtyard,
+  photos.beachStage,
 ];

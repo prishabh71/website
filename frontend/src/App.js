@@ -2,7 +2,7 @@ import { GalleryPage } from "./components/GalleryPage";
 import { useEffect } from "react";
 import "@/App.css";
 import Lenis from "@studio-freight/lenis";
-import { Toaster } from "@/components/ui/sonner";
+import { PlanningGuide } from "@/components/PlanningGuide";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Manifesto } from "@/components/Manifesto";
@@ -13,8 +13,8 @@ import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { WhatsAppFAB } from "@/components/WhatsAppFAB";
 
-function App() {
-  if (["/gallery", "/gallery/"].includes(window.location.pathname)) {
+function App({ pathname }) {
+  if (["/gallery", "/gallery/"].includes(pathname)) {
     return <GalleryPage />;
   }
   return <HomePage />;
@@ -29,7 +29,23 @@ function HomePage() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || !window.IntersectionObserver) return;
+
+    // One observer for all the below-the-fold entrances. Static content
+    // remains visible when scripts or animations are unavailable.
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("gd-arrive");
+        observer.unobserve(target);
+      }
+    });
+    document.querySelectorAll("[data-reveal]").forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -60,10 +76,10 @@ function HomePage() {
         <Gallery />
         <VideoShowcase />
         <Testimonials />
-        <Contact />
+        <PlanningGuide />
       </main>
+      <Contact />
       <WhatsAppFAB />
-      <Toaster position="bottom-center" />
     </div>
   );
 }

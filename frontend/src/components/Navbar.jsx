@@ -1,12 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Logo } from "./Logo";
 import { CONTACT } from "../data";
 
@@ -21,19 +14,29 @@ const LINKS = [
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const menu = useRef(null);
+
+  useEffect(() => {
+    const closeOutside = event => {
+      if (!menu.current.contains(event.target)) menu.current.open = false;
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+    <header
       data-testid="main-navbar"
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
         scrolled
@@ -69,49 +72,52 @@ export const Navbar = () => {
             Let&apos;s Talk
           </a>
 
-          {/* Mobile dropdown (shadcn) */}
-          <div className="lg:hidden">
-            <DropdownMenu open={open} onOpenChange={setOpen}>
-              <DropdownMenuTrigger asChild>
-                <button
-                  data-testid="mobile-menu-trigger"
-                  aria-label="Open menu"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E6E2D6] bg-[#FCFBF8] text-[#1A1918]"
+          <details
+            className="group relative lg:hidden"
+            ref={menu}
+            onKeyDown={event => {
+              if (event.key === "Escape") {
+                menu.current.open = false;
+                menu.current.querySelector("summary").focus();
+              }
+            }}
+          >
+            <summary
+              data-testid="mobile-menu-trigger"
+              aria-label="Navigation menu"
+              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#E6E2D6] bg-[#FCFBF8] text-[#1A1918] [&::-webkit-details-marker]:hidden"
+            >
+              <Menu size={18} className="group-open:hidden" />
+              <X size={18} className="hidden group-open:block" />
+            </summary>
+            <div
+              data-testid="mobile-menu-content"
+              className="absolute right-0 top-full mt-2 max-h-[65vh] w-56 overflow-y-auto rounded-2xl border border-[#E6E2D6] bg-[#FCFBF8]/95 p-2 font-body text-sm shadow-md backdrop-blur-xl"
+            >
+              {LINKS.map(l => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => { menu.current.open = false; }}
+                  data-testid={`mobile-nav-${l.label.toLowerCase()}`}
+                  className="block rounded-xl px-4 py-3 hover:bg-[#F3F1EC]"
                 >
-                  {open ? <X size={18} /> : <Menu size={18} />}
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                data-testid="mobile-menu-content"
-                className="w-56 rounded-2xl border-[#E6E2D6] bg-[#FCFBF8]/95 backdrop-blur-xl"
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href={CONTACT.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => { menu.current.open = false; }}
+                className="block rounded-xl px-4 py-3 font-semibold text-[#785922] hover:bg-[#F3F1EC]"
               >
-                {LINKS.map((l) => (
-                  <DropdownMenuItem key={l.href} asChild>
-                    <a
-                      href={l.href}
-                      data-testid={`mobile-nav-${l.label.toLowerCase()}`}
-                      className="cursor-pointer font-body text-sm"
-                    >
-                      {l.label}
-                    </a>
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuItem asChild>
-                  <a
-                    href={CONTACT.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer font-body text-sm font-semibold text-[#A37E3A]"
-                  >
-                    WhatsApp Us
-                  </a>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                WhatsApp Us
+              </a>
+            </div>
+          </details>
         </div>
       </nav>
-    </motion.header>
+    </header>
   );
 };

@@ -6,3 +6,30 @@
   flex: var(--ratio) 1 calc(var(--ratio) * min(48vw, 290px));
   max-width: calc(var(--ratio) * 680px);
 }
+
+/* Small, composited animations keep scrolling off the JavaScript thread. */
+@keyframes slide-in { from { transform: translateX(var(--from)); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(40px); } }
+@keyframes reveal { from { opacity: 0; scale: .85; } }
+@keyframes drift { to { transform: translateX(-100%); } }
+
+.gd-slide { animation: slide-in .95s cubic-bezier(.76, 0, .24, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .gd-arrive { animation: arrive .8s cubic-bezier(.22, 1, .36, 1); }
+  .gd-preview { animation: reveal .35s ease-out; }
+  .gd-chat { animation: reveal .4s 1.6s backwards; }
+  .gd-marquee { animation: drift 36s linear infinite; }
+
+  @supports (animation-timeline: view()) {
+    @keyframes pan {
+      from { transform: translateY(-8%); }
+      to { transform: translateY(8%); }
+    }
+    @keyframes turn {
+      from { transform: translateY(-12%) rotate(0); }
+      to { transform: translateY(12%) rotate(25deg); }
+    }
+    .gd-parallax { animation: pan linear both; animation-timeline: view(); }
+    .gd-ornament { animation: turn linear both; animation-timeline: view(); }
+  }
+}

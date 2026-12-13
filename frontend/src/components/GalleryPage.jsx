@@ -23,11 +23,15 @@ function PhotoGroup({ collection, onView }) {
       </div>
       <div className="flex flex-wrap justify-center gap-3 sm:gap-5">
         {collection.photos.map((photo) => (
-          <button
+          <a
             key={photo.src}
-            type="button"
+            href={photo.src}
             aria-label={`View ${photo.label}`}
-            onClick={(event) => onView(photo, event.currentTarget)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onView(photo, event.currentTarget);
+            }}
             style={{ "--ratio": photo.width / photo.height }}
             className="gallery-photo group relative overflow-hidden rounded-2xl bg-[#E6E1D6] focus-visible:outline-offset-4"
           >
@@ -44,7 +48,7 @@ function PhotoGroup({ collection, onView }) {
             <span className="absolute bottom-3 right-3 rounded-full bg-black/55 p-2.5 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               <Expand size={16} />
             </span>
-          </button>
+          </a>
         ))}
       </div>
     </section>
@@ -52,7 +56,7 @@ function PhotoGroup({ collection, onView }) {
 }
 
 export function GalleryPage() {
-  const [filter, setFilter] = useState(currentFilter);
+  const [filter, setFilter] = useState("all");
   const [photo, setPhoto] = useState(null);
   const opener = useRef(null);
   const groups = COLLECTIONS.filter(({ id }) => filter === "all" || filter === id);
@@ -60,11 +64,11 @@ export function GalleryPage() {
   const index = photos.indexOf(photo);
 
   useEffect(() => {
-    document.title = "Photo Gallery | Golden Decor";
     const onChange = () => {
       setPhoto(null);
       setFilter(currentFilter());
     };
+    onChange();
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
@@ -87,8 +91,12 @@ export function GalleryPage() {
         </header>
         <main>
           <h1 className="pb-7 pt-12 text-center font-heading text-5xl font-light tracking-tight sm:pt-16 sm:text-7xl">
-            Golden <span className="text-gradient-gold italic">moments.</span>
+            Wedding decor <span className="text-gradient-gold italic">gallery.</span>
           </h1>
+          <p className="mx-auto mb-9 max-w-xl text-center font-body leading-relaxed text-[#5C5A56]">
+            Explore Golden Decor’s work in Mangaluru, from seaside mandaps to candlelit lounges.
+            Open a photo to see the details or choose a collection for your celebration.
+          </p>
           <nav aria-label="Gallery categories" className="mb-10 flex flex-wrap justify-center gap-2 sm:mb-14">
             {filters.map(({ id, title }) => (
               <a
@@ -106,6 +114,10 @@ export function GalleryPage() {
               <PhotoGroup key={group.id} collection={group} onView={openPhoto} />
             ))}
           </div>
+          <p className="mt-16 border-t border-[#C5A059]/40 pt-10 text-center font-body leading-relaxed text-[#5C5A56]">
+            Found an idea for your venue? <a href="/#planning" className="text-[#785922] underline underline-offset-4">Read our planning tips</a>
+            {" "}or <a href="/#contact" className="text-[#785922] underline underline-offset-4">contact Golden Decor</a> to discuss your date.
+          </p>
         </main>
       </div>
       <Dialog open={!!photo} onOpenChange={(open) => { if (!open) setPhoto(null); }}>

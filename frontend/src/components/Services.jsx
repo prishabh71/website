@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CarFront, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { SERVICES, waLink } from "../data";
@@ -10,10 +9,20 @@ const WhatsAppGlyph = ({ className }) => (
   </svg>
 );
 
-function ServiceCover({ service }) {
+function ServiceCover({ service, thumbnail = false }) {
   const [cover] = service.images;
   if (cover) {
-    return <img src={cover.preview} alt={cover.label} loading="lazy" className="h-full w-full object-cover" />;
+    return (
+      <img
+        src={thumbnail ? cover.thumb : cover.preview}
+        width={cover.width}
+        height={cover.height}
+        alt={cover.label}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
+    );
   }
   return (
     <div className="grid h-full w-full place-items-center bg-gradient-to-br from-[#214938] to-[#0D1714] text-[#EAD39C]">
@@ -28,6 +37,7 @@ export const Services = () => {
   const [selected, setSelected] = useState(null);
 
   const onMove = (e) => {
+    if (active === null) return;
     const bounds = e.currentTarget.getBoundingClientRect();
     setPos({ x: e.clientX - bounds.left, y: e.clientY - bounds.top });
   };
@@ -41,7 +51,7 @@ export const Services = () => {
           <div className="lg:col-span-8">
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-14 bg-[#C5A059]" />
-              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#A37E3A]">
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#785922]">
                 What We Do
               </span>
             </div>
@@ -57,63 +67,60 @@ export const Services = () => {
         {/* Interactive list */}
         <div className="relative" onMouseMove={onMove} data-testid="services-list">
           {SERVICES.map((svc, i) => (
-            <motion.button
+            <article
               key={svc.no}
-              type="button"
-              data-testid={`service-row-${svc.no}`}
-              onClick={() => setSelected(i)}
-              onMouseEnter={() => setActive(i)}
+              onMouseEnter={() => { if (window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) setActive(i); }}
               onMouseLeave={() => setActive(null)}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.05 }}
-              className="group grid w-full grid-cols-12 items-center gap-4 border-t border-[#E6E2D6] py-7 text-left last:border-b"
+              data-reveal=""
+              className="group relative grid w-full grid-cols-12 items-center gap-4 border-t border-[#E6E2D6] py-7 text-left last:border-b"
             >
-              <span className="col-span-2 font-body text-sm text-[#A37E3A] sm:col-span-1">{svc.no}</span>
+              <span className="col-span-2 font-body text-sm text-[#785922] sm:col-span-1">{svc.no}</span>
               <h3
-                className="col-span-8 font-heading text-3xl font-light tracking-tight transition-[color,transform] duration-500 sm:col-span-9 sm:text-4xl lg:text-5xl lg:group-hover:translate-x-4"
-                style={{ color: active === i ? "#A37E3A" : "#1A1918" }}
+                className="col-span-8 font-heading text-3xl font-light tracking-tight text-[#1A1918] sm:col-span-9 sm:text-4xl lg:text-5xl"
               >
-                {svc.title}
+                <button
+                  type="button"
+                  data-testid={`service-row-${svc.no}`}
+                  onClick={() => setSelected(i)}
+                  aria-haspopup="dialog"
+                  className="text-left after:absolute after:inset-0"
+                >
+                  <span className="block transition-[color,transform] duration-500 lg:group-hover:translate-x-4 lg:group-hover:text-[#785922]">
+                    {svc.title}
+                  </span>
+                </button>
               </h3>
-              <span className="col-span-2 flex justify-end sm:col-span-2">
+              <span className="pointer-events-none col-span-2 flex justify-end sm:col-span-2">
                 <ArrowUpRight
                   className="h-7 w-7 text-[#1A1918] transition-transform duration-500 group-hover:rotate-45 group-hover:text-[#C5A059]"
                   strokeWidth={1.3}
                 />
               </span>
-              {/* Mobile preview thumb + short desc */}
-              <div className="col-span-12 mt-4 flex items-center gap-4 lg:hidden">
-                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl">
-                  <ServiceCover service={svc} />
+              {/* Keep the summary visible on desktop alongside the hover preview. */}
+              <div className="col-span-12 mt-4 flex items-center gap-4 lg:col-span-9 lg:col-start-2 lg:mt-0">
+                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl lg:hidden">
+                  <ServiceCover service={svc} thumbnail />
                 </div>
-                <p className="font-body text-sm leading-relaxed text-[#5C5A56]">{svc.desc}</p>
+                <p className="font-body text-sm leading-relaxed text-[#5C5A56] lg:text-base">{svc.desc}</p>
               </div>
-            </motion.button>
+            </article>
           ))}
 
           {/* Floating cursor image (desktop hover) */}
-          <AnimatePresence>
-            {active !== null && (
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                style={{ left: pos.x, top: pos.y }}
-                className="pointer-events-none absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
-              >
-                <div className="h-72 w-56 overflow-hidden rounded-[999px_999px_16px_16px] border border-[#C5A059]/40 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                  <ServiceCover service={SERVICES[active]} />
-                </div>
-                <p className="mt-3 max-w-[14rem] text-center font-body text-xs leading-relaxed text-[#5C5A56]">
-                  Tap to view details
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {active !== null && (
+            <div
+              key={active}
+              style={{ left: pos.x, top: pos.y }}
+              className="pointer-events-none absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
+            >
+              <div className="gd-preview h-72 w-56 overflow-hidden rounded-[999px_999px_16px_16px] border border-[#C5A059]/40 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
+                <ServiceCover service={SERVICES[active]} />
+              </div>
+              <p className="mt-3 max-w-[14rem] text-center font-body text-xs leading-relaxed text-[#5C5A56]">
+                Tap to view details
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -125,7 +132,6 @@ export const Services = () => {
         >
           {s && (
             <>
-              <DialogTitle className="sr-only">{s.title}</DialogTitle>
               <DialogDescription className="sr-only">{s.intro}</DialogDescription>
               <button
                 onClick={() => setSelected(null)}
@@ -150,19 +156,19 @@ export const Services = () => {
                     key={k}
                     className={`overflow-hidden ${s.images.length - 1 === 1 ? "col-span-2 h-32 sm:h-36" : "col-span-1 h-28 sm:h-32"}`}
                   >
-                    <img src={im.preview} alt={im.label} loading="lazy" className="h-full w-full object-cover" />
+                    <img src={im.preview} srcSet={im.srcSet} sizes="auto, 256px" width={im.width} height={im.height} alt={im.label} loading="lazy" className="h-full w-full object-cover" />
                   </div>
                 ))}
               </div>
 
               {/* Body */}
               <div className="p-6 sm:p-8">
-                <h3
+                <DialogTitle
                   className="font-heading text-3xl font-light leading-tight text-[#1A1918] sm:text-4xl"
                   data-testid="service-dialog-title"
                 >
                   {s.title}
-                </h3>
+                </DialogTitle>
                 <div className="mt-3 h-px w-16" style={{ backgroundColor: s.accent }} />
                 <p className="mt-5 font-body text-base leading-relaxed text-[#5C5A56]">{s.intro}</p>
 

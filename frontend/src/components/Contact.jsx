@@ -1,6 +1,5 @@
-import { motion } from "framer-motion";
 import { MapPin, Phone, Instagram, Facebook, Copy } from "lucide-react";
-import { toast } from "sonner";
+import { useState } from "react";
 import { CONTACT } from "../data";
 import { Logo } from "./Logo";
 
@@ -11,9 +10,14 @@ const WhatsAppIcon = ({ className }) => (
 );
 
 export const Contact = () => {
-  const copy = (num) => {
-    navigator.clipboard?.writeText(num);
-    toast.success("Phone number copied", { description: num });
+  const [copyStatus, setCopyStatus] = useState("");
+  const copy = async (num) => {
+    try {
+      await navigator.clipboard.writeText(num);
+      setCopyStatus("Copied " + num);
+    } catch {
+      setCopyStatus("Select the number to copy it manually.");
+    }
   };
 
   return (
@@ -21,25 +25,22 @@ export const Contact = () => {
       <div className="mx-auto max-w-[1500px] px-6 sm:px-12 lg:px-16">
         <div className="mb-6 flex items-center gap-4">
           <span className="h-px w-14 bg-[#C5A059]" />
-          <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#A37E3A]">
+          <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#785922]">
             Let&apos;s Begin
           </span>
         </div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        <h2
+          data-reveal=""
           className="font-heading text-[16vw] font-light leading-[0.85] tracking-tighter text-[#1A1918] sm:text-[13vw] lg:text-[11rem]"
         >
           Let&apos;s <span className="italic text-gradient-gold">celebrate</span>
-        </motion.h2>
+        </h2>
 
         <div className="mt-16 grid grid-cols-1 gap-12 border-t border-[#E6E2D6] pt-14 md:grid-cols-3">
           {/* Location */}
           <div>
-            <div className="mb-4 flex items-center gap-2 text-[#A37E3A]">
+            <div className="mb-4 flex items-center gap-2 text-[#785922]">
               <MapPin size={16} />
               <span className="font-body text-xs font-semibold uppercase tracking-[0.25em]">Visit Us</span>
             </div>
@@ -52,11 +53,15 @@ export const Contact = () => {
             >
               {CONTACT.address}
             </a>
+            <a href={CONTACT.googleBusiness} target="_blank" rel="noopener noreferrer"
+              className="mt-4 block font-body text-sm text-[#785922] underline underline-offset-4">
+              View Golden Decor on Google
+            </a>
           </div>
 
           {/* Phones */}
           <div>
-            <div className="mb-4 flex items-center gap-2 text-[#A37E3A]">
+            <div className="mb-4 flex items-center gap-2 text-[#785922]">
               <Phone size={16} />
               <span className="font-body text-xs font-semibold uppercase tracking-[0.25em]">Call Us</span>
             </div>
@@ -64,7 +69,7 @@ export const Contact = () => {
               {CONTACT.phones.map((p, i) => (
                 <div key={p} className="flex items-center gap-3">
                   <a
-                    href={`tel:${CONTACT.phonesRaw[i]}`}
+                    href={`tel:+${CONTACT.phonesRaw[i]}`}
                     data-testid={`contact-phone-${i}`}
                     className="font-heading text-2xl font-light text-[#1A1918] transition-colors duration-300 hover:text-[#A37E3A]"
                   >
@@ -73,19 +78,20 @@ export const Contact = () => {
                   <button
                     onClick={() => copy(p)}
                     data-testid={`copy-phone-${i}`}
-                    aria-label="Copy phone number"
+                    aria-label={`Copy phone number ${p}`}
                     className="text-[#5C5A56] transition-colors duration-300 hover:text-[#C5A059]"
                   >
                     <Copy size={15} />
                   </button>
                 </div>
               ))}
+              <span role="status" className="font-body text-sm text-[#5C5A56]">{copyStatus}</span>
             </div>
           </div>
 
           {/* Socials */}
           <div>
-            <div className="mb-4 flex items-center gap-2 text-[#A37E3A]">
+            <div className="mb-4 flex items-center gap-2 text-[#785922]">
               <span className="font-body text-xs font-semibold uppercase tracking-[0.25em]">Follow & Chat</span>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -121,10 +127,15 @@ export const Contact = () => {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-[#E6E2D6] py-8 md:flex-row">
+        <nav aria-label="More from Golden Decor" className="mt-12 flex flex-wrap gap-x-8 gap-y-4 font-body text-sm text-[#5C5A56]">
+          <a href="/gallery/" className="hover:underline">Wedding decor gallery</a>
+          <a href="#planning" className="hover:underline">Planning questions</a>
+          <a href="/wedding-decor-checklist.pdf" className="hover:underline">Wedding decor checklist (PDF)</a>
+        </nav>
+        <div className="mt-10 flex flex-col items-center justify-between gap-6 border-t border-[#E6E2D6] py-8 md:flex-row">
           <Logo />
           <p className="font-body text-xs tracking-wide text-[#5C5A56]">
-            © {new Date().getFullYear()} Golden Decor · Weddings & Events · Mangaluru
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Golden Decor · Weddings & Events · Mangaluru
           </p>
         </div>
       </div>

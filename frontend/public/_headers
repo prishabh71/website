@@ -1,0 +1,16 @@
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/responsive/*
+  Cache-Control: public, max-age=2592000
+/hero/*
+  Cache-Control: public, max-age=2592000
+/decor/*
+  Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=604800
+/golden-decor-logo-144.webp
+  Cache-Control: public, max-age=2592000
+/favicon-48.png
+  Cache-Control: public, max-age=2592000

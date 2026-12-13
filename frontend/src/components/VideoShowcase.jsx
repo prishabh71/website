@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Play, Pause } from "lucide-react";
 import { VIDEOS, WEDDING_FILM } from "../data";
+import { photos } from "../photos";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 function WeddingFilm() {
@@ -11,18 +11,23 @@ function WeddingFilm() {
         <button
           type="button"
           data-testid="video-card-0"
-          aria-label={`Play ${WEDDING_FILM.title}`}
+          aria-label={`Play Wedding Film ${WEDDING_FILM.title}`}
           className="group relative h-[360px] overflow-hidden rounded-2xl border border-white/10 text-left md:col-span-6 md:row-span-2 md:h-[520px]"
         >
           <img
-            src={WEDDING_FILM.poster}
-            alt=""
+            src={photos.chandelier.preview}
+            srcSet={photos.chandelier.srcSet}
+            sizes="auto, (min-width: 768px) 50vw, 100vw"
+            alt={photos.chandelier.label}
+            width={photos.chandelier.width}
+            height={photos.chandelier.height}
+            decoding="async"
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <span className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-6">
             <span>
-              <span className="block font-body text-[10px] uppercase tracking-[0.3em] text-[#EAD39C]">Wedding Film</span>
+              <span className="block font-body text-[10px] uppercase tracking-[0.3em] text-[#EAD39C]">Wedding Film</span>{" "}
               <span className="block font-heading text-2xl">{WEDDING_FILM.title}</span>
             </span>
             <span className="grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-black/30 transition-colors group-hover:bg-[#C5A059] group-hover:text-black">
@@ -36,6 +41,7 @@ function WeddingFilm() {
         <video
           src={WEDDING_FILM.src}
           poster={WEDDING_FILM.poster}
+          aria-label={WEDDING_FILM.title}
           className="aspect-video max-h-[75dvh] w-full"
           controls
           autoPlay
@@ -49,52 +55,60 @@ function WeddingFilm() {
 const VideoCard = ({ v, index }) => {
   const ref = useRef(null);
   const wrapRef = useRef(null);
-  const [playing, setPlaying] = useState(true);
-  const [inView, setInView] = useState(false);
+  const videoControls = useRef(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setInView(true);
-          obs.disconnect();
-        }
-      },
-      { rootMargin: "300px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+    const video = ref.current;
+    const preview = v.src.replace("/videos/", "/responsive/");
+    let autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !navigator.connection?.saveData;
 
-  const toggle = () => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.paused) {
-      el.play();
-      setPlaying(true);
-    } else {
-      el.pause();
-      setPlaying(false);
+    const load = () => {
+      // The poster and video both wait until this card enters the viewport.
+      if (!video.poster) video.poster = v.poster;
+      if (!video.src) video.src = preview;
+    };
+    const toggle = () => {
+      if (video.paused) {
+        load();
+        autoplay = true;
+        video.play().catch(() => setPlaying(false));
+      } else {
+        autoplay = false;
+        video.pause();
+      }
+    };
+    const onVisibility = ([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause();
+        return;
+      }
+      load();
+      if (autoplay) video.play().catch(() => setPlaying(false));
+    };
+    videoControls.current = toggle;
+    if (!window.IntersectionObserver) {
+      load();
+      return;
     }
-  };
+    const observer = new IntersectionObserver(onVisibility);
+    observer.observe(wrapRef.current);
+    return () => observer.disconnect();
+  }, [v]);
 
   return (
-    <motion.div
+    <div
       ref={wrapRef}
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      data-reveal=""
       data-testid={`video-card-${index}`}
       className="group relative h-[250px] overflow-hidden rounded-2xl border border-[#FCFBF8]/10 md:col-span-6"
     >
       <video
         ref={ref}
-        src={inView ? v.src : undefined}
-        poster={v.poster}
-        autoPlay
+        aria-label={v.title}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         muted
         loop
         playsInline
@@ -111,7 +125,7 @@ const VideoCard = ({ v, index }) => {
           <p className="mt-1 font-heading text-2xl font-light text-[#FCFBF8]">{v.title}</p>
         </div>
         <button
-          onClick={toggle}
+          onClick={() => videoControls.current?.()}
           data-testid={`video-toggle-${index}`}
           aria-label={playing ? "Pause video" : "Play video"}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF8]/30 bg-black/30 text-[#FCFBF8] backdrop-blur-md transition-colors duration-300 hover:bg-[#C5A059] hover:text-[#0D0C0A]"
@@ -119,7 +133,7 @@ const VideoCard = ({ v, index }) => {
           {playing ? <Pause size={16} /> : <Play size={16} />}
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

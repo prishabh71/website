@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
 
 const REVIEWS = [
@@ -42,7 +41,7 @@ export const Testimonials = () => {
           <div className="lg:col-span-8">
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-14 bg-[#C5A059]" />
-              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#A37E3A]">
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#785922]">
                 Kind Words
               </span>
             </div>
@@ -61,45 +60,42 @@ export const Testimonials = () => {
         <div className="relative overflow-hidden rounded-[28px] border border-[#E6E2D6] bg-[#FCFBF8] p-8 shadow-[0_20px_60px_rgba(0,0,0,0.05)] sm:p-14 lg:p-20">
           <Quote className="mb-8 h-12 w-12 text-[#C5A059]" strokeWidth={1.2} />
           <div className="min-h-[220px] sm:min-h-[200px] lg:min-h-[180px]">
-            <AnimatePresence mode="wait">
-              <motion.blockquote
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                data-testid={`review-${i}`}
-              >
-                <p className="font-heading text-2xl font-light leading-snug text-[#1A1918] sm:text-3xl lg:text-4xl">
-                  {r.quote}
-                </p>
-                <footer className="mt-8 flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1918] font-heading text-lg text-[#EAD39C]">
-                    {r.name.charAt(0)}
+            <blockquote className="gd-arrive"
+              key={i}
+              data-testid={`review-${i}`}
+            >
+              <p className="font-heading text-2xl font-light leading-snug text-[#1A1918] sm:text-3xl lg:text-4xl">
+                {r.quote}
+              </p>
+              <footer className="mt-8 flex items-center gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1918] font-heading text-lg text-[#EAD39C]">
+                  {r.name.charAt(0)}
+                </span>
+                <span className="flex flex-col">
+                  <span className="font-body text-sm font-semibold text-[#1A1918]">{r.name}</span>
+                  <span className="font-body text-xs uppercase tracking-[0.2em] text-[#785922]">
+                    {r.event}
                   </span>
-                  <span className="flex flex-col">
-                    <span className="font-body text-sm font-semibold text-[#1A1918]">{r.name}</span>
-                    <span className="font-body text-xs uppercase tracking-[0.2em] text-[#A37E3A]">
-                      {r.event}
-                    </span>
-                  </span>
-                </footer>
-              </motion.blockquote>
-            </AnimatePresence>
+                </span>
+              </footer>
+            </blockquote>
           </div>
 
           <div className="mt-10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {REVIEWS.map((_, d) => (
                 <button
                   key={d}
                   onClick={() => setI(d)}
                   data-testid={`review-dot-${d}`}
                   aria-label={`Go to review ${d + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    d === i ? "w-8 bg-[#C5A059]" : "w-2 bg-[#D8D3C6] hover:bg-[#C5A059]/60"
-                  }`}
-                />
+                  aria-current={d === i ? "true" : undefined}
+                  className="group grid h-8 w-6 shrink-0 place-items-center rounded-full"
+                >
+                  <span className={`h-2 rounded-full transition-all duration-300 ${
+                    d === i ? "w-6 bg-[#C5A059]" : "w-2 bg-[#D8D3C6] group-hover:bg-[#C5A059]/60"
+                  }`} />
+                </button>
               ))}
             </div>
             <div className="flex items-center gap-3">

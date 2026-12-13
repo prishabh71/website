@@ -1,36 +1,27 @@
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { GALLERY } from "../photos";
 
 const Tile = ({ item, index }) => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      data-reveal=""
       data-testid={`gallery-tile-${index}`}
       className={`group relative overflow-hidden rounded-2xl ${item.span} ${item.h}`}
     >
-      <motion.div style={{ y }} className="absolute inset-x-0 -top-[10%] h-[120%]">
+      <div className="gd-parallax absolute inset-x-0 -top-[10%] h-[120%]">
         <img
-          src={item.src}
+          src={item.preview}
           srcSet={item.srcSet}
           sizes="auto, 100vw"
           width={item.width}
           height={item.height}
           loading="lazy"
+          decoding="async"
           alt={item.label}
           style={{ objectPosition: item.position }}
           className="h-full w-full scale-105 object-cover transition-transform ease-out [transition-duration:900ms] group-hover:scale-100"
         />
-      </motion.div>
+      </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
       <div className="absolute bottom-5 left-5 flex items-center gap-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         <span className="h-px w-8 bg-[#EAD39C]" />
@@ -38,7 +29,7 @@ const Tile = ({ item, index }) => {
           {item.label}
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -50,7 +41,7 @@ export const Gallery = () => {
           <div>
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-14 bg-[#C5A059]" />
-              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#A37E3A]">
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#785922]">
                 Selected Work
               </span>
             </div>

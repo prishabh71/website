@@ -1,22 +1,25 @@
 // The gallery and the image sitemap share this list of full-size photos.
-const photo = (src, label, width, height, preview = src) => ({
-  src, label, width, height, preview,
-});
-
-function upload(name, label, width = 1350, height = 1800) {
-  const full = `/gallery/${name}.webp`;
-  const preview = `/gallery/${name}-small.webp`;
-  const previewWidth = Math.round(width * 840 / Math.max(width, height));
+// Keep full-resolution URLs for the lightbox and sitemap, with smaller WebP
+// copies for cards. A few portrait originals are narrower than 800px.
+function photo(src, label, width, height) {
+  const name = src.split("/").pop().split(".")[0];
+  const base = `/responsive/${name}`;
+  const preview = `${base}.webp`;
   return {
-    ...photo(full, label, width, height, preview),
-    srcSet: `${preview} ${previewWidth}w, ${full} ${width}w`,
+    src, label, width, height, preview,
+    srcSet: `${base}-480.webp 480w, ${preview} ${Math.min(width, 800)}w`,
+    thumb: `${base}-thumb.webp`,
   };
 }
 
+function upload(name, label, width = 1350, height = 1800) {
+  return photo(`/gallery/${name}.webp`, label, width, height);
+}
+
 export const photos = {
-  beachfront: upload("beachfront-wedding", "Pink mandap and guest tables overlooking the beach", 1080, 718),
+  beachfront: upload("beachfront-wedding", "Pink wedding mandap and guest tables overlooking the beach", 1080, 718),
   pinkMandap: upload("pink-mandap", "Pink drapes and flowers on the seaside mandap", 1080, 718),
-  seafront: photo("/hero/h1b.jpeg", "Pink mandap by the sea", 1080, 718),
+  seafront: photo("/hero/h1b.jpeg", "Pink drapes and a floral canopy framing the sea at sunset", 1080, 718),
   seasideAisle: upload("seaside-aisle", "White floral aisle beneath the palms by the sea", 1170, 1452),
   backwater: photo("/decor/palm.jpeg", "White mandap on the backwaters", 1130, 1400),
   roseMandap: upload("rose-mandap", "Lakeside mandap with cascading red and pink roses", 1170, 1455),
@@ -28,16 +31,18 @@ export const photos = {
   gardenSeating: upload("garden-seating", "Yellow and pink seating under garden bunting", 814, 1280),
   marigoldCart: upload("marigold-cart", "White cart with marigolds and yellow drapes", 1141, 1800),
   mehndiPalms: upload("mehndi-palms", "Pink and yellow Mehndi lounge beneath the palms", 960, 1280),
-  garden: photo("/hero/h1.jpeg", "Woven bench and tropical flowers", 1080, 1079),
+  garden: photo("/hero/h1.jpeg", "Woven bench against a tropical floral wedding backdrop", 1080, 1079),
   mehndi: photo("/decor/maroon.webp", "Maroon mehndi backdrop", 1050, 1400),
 
   pastelCanopy: upload("pastel-canopy", "Floral arches under a pastel reception canopy", 960, 1280),
   blushStage: upload("blush-floral-stage", "Blush sofa beneath a floral arch and chandelier", 960, 1280),
   sailboat: upload("sailboat-stage", "Sailboat stage on the beach"),
   goldenReception: upload("golden-reception", "Indoor reception with a patterned aisle and gold stage", 914, 1280),
-  chandelier: photo("/gallery/chandelier-stage.webp", "Flower-lined stage with chandeliers", 1024, 576),
-  ivory: photo("/hero/h5.webp", "Ivory arches and cascading flowers", 1920, 1080),
-  courtyard: photo("/hero/h2.jpeg", "Courtyard reception under string lights", 1600, 1074),
+  chandelier: photo("/gallery/chandelier-stage.webp", "Flower-lined aisle leading to a wedding stage under crystal chandeliers", 1024, 576),
+  ivory: photo("/hero/h5.webp", "Illuminated wedding stage with ivory arches and white flowers", 1920, 1080),
+  courtyard: photo("/hero/h2.jpeg", "Wedding reception seating under courtyard string lights", 1600, 1074),
+
+  beachStage: photo("/hero/h4.webp", "Sailboat backdrop and purple flowers on a beach wedding stage", 1440, 1920),
 
   lanternWalkway: upload("lantern-walkway", "Lanterns and string lights along the entrance walkway"),
   roseArch: upload("rose-arch", "Rose-covered entrance arch with crystal chandeliers"),
