@@ -37,10 +37,15 @@ export function PlanningGuide() {
             <span className="h-px w-14 bg-[#C5A059]" />Planning notes
           </p>
           <h2 id="planning-heading" className="font-heading text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Planning a wedding in <span className="italic text-gradient-gold">Mangaluru?</span>
+            Plan your wedding in <span className="italic text-gradient-gold">Mangaluru.</span>
           </h2>
-          <p className="mb-7 mt-5 max-w-sm font-body leading-relaxed text-[#5C5A56]">
-            Take our checklist on your next venue visit. Use it to compare spaces and jot down the details you’ll need for a quote.
+          <p className="mt-5 max-w-md font-body leading-relaxed text-[#5C5A56]">
+            Before comparing wedding decor quotes, ask your venue which items come with the space.
+            A hall may include a stage and chairs, while a garden may need a platform, lighting and a covered area for rain.
+            A list of what’s already available helps you decide where to spend your budget.
+          </p>
+          <p className="mb-7 mt-4 max-w-md font-body leading-relaxed text-[#5C5A56]">
+            Take our checklist on your next visit. Fill it in on your phone or print a copy for each venue.
           </p>
           <a className="inline-block rounded-full bg-[#1A1918] px-6 py-4 font-body text-sm text-white hover:bg-[#785922]" href="/wedding-decor-checklist.pdf">
             Wedding decor checklist (PDF)

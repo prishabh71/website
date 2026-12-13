@@ -32,7 +32,7 @@ function PhotoGroup({ collection, onView }) {
               event.preventDefault();
               onView(photo, event.currentTarget);
             }}
-            style={{ "--ratio": photo.width / photo.height }}
+            data-frame={`${photo.width}x${photo.height}`}
             className="gallery-photo group relative overflow-hidden rounded-2xl bg-[#E6E1D6] focus-visible:outline-offset-4"
           >
             <img

@@ -14,12 +14,11 @@ export const Logo = ({ dark = false, href = "#top", className = "" }) => {
       />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-2xl font-semibold tracking-tight">
-          <span style={{ color: dark ? "#EFB90C" : "#886217" }}>Golden</span>{" "}
-          <span style={{ color: dark ? "#FCFBF8" : "#111111" }}>Decor</span>
+          <span className={dark ? "text-[#EFB90C]" : "text-[#886217]"}>Golden</span>{" "}
+          <span className={dark ? "text-[#FCFBF8]" : "text-[#111111]"}>Decor</span>
         </span>
         <span
-          className="font-body text-[9px] uppercase tracking-[0.34em]"
-          style={{ color: dark ? "#8f8b82" : "#111111" }}
+          className={`font-body text-[9px] uppercase tracking-[0.34em] ${dark ? "text-[#8f8b82]" : "text-[#111111]"}`}
         >
           Wedding &amp; Events
         </span>

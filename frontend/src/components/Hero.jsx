@@ -75,7 +75,7 @@ export const Hero = () => {
               key={i}
               aria-hidden={incoming}
               className={`absolute inset-0 ${incoming ? (loaded === i ? "gd-slide" : "invisible") : ""}`}
-              style={{ "--from": dir > 0 ? "100%" : "-100%" }}
+              data-direction={dir > 0 ? "forward" : "backward"}
               onAnimationEnd={() => setShown(i)}
             >
               {beach && <source media="(max-width: 639.98px)" srcSet="/responsive/beachfront-mobile.webp" />}
@@ -109,15 +109,14 @@ export const Hero = () => {
 
       {/* soft radial festive glow */}
       <div
-        className="pointer-events-none absolute -right-40 top-10 z-0 h-[560px] w-[560px] rounded-full opacity-30 blur-[120px]"
-        style={{ background: "radial-gradient(circle, #EAD39C 0%, rgba(240,148,31,0.25) 45%, transparent 70%)" }}
+        className="gd-glow pointer-events-none absolute -right-40 top-10 z-0 hidden h-[560px] w-[560px] rounded-full opacity-30 blur-[120px] sm:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1500px] px-6 pt-10 sm:px-12 lg:px-16">
         <h1 className="mb-8 flex items-center gap-4">
           <span className="h-px w-14 bg-[#C5A059]" />
           <span className="font-body text-xs font-semibold uppercase tracking-[0.3em] text-[#785922]">
-            Luxury Weddings & Events · Mangaluru
+            Wedding Planning & Stage Decor in Mangaluru
           </span>
         </h1>
 
@@ -136,7 +135,7 @@ export const Hero = () => {
         <div className="mt-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <p className="max-w-md rounded-2xl bg-[rgba(252,251,248,0.78)] px-4 py-3 font-body text-base font-medium leading-relaxed text-[#201e1a] backdrop-blur-[2px] sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:font-normal sm:text-[#3d3b37] sm:backdrop-blur-none lg:col-span-5 lg:text-lg"
           >
-            Golden Decor plans weddings and events in Mangaluru. From a floral
+            Golden Decor plans luxury weddings and events in Mangaluru. From a floral
             mandap by the sea to the lights for your first dance, we bring each
             part of your celebration together.
           </p>
@@ -198,9 +197,10 @@ export const Hero = () => {
         <div className="flex overflow-hidden" aria-hidden="true">
           {[0, 1].map(copy => (
             <div key={copy} className="gd-marquee flex min-w-full shrink-0 justify-around whitespace-nowrap">
-              {["Mangaluru", "Valencia", "Luxury Weddings", "Event Decor", "Sound & Light", "Entertainment", "Chauffeured Cars"].map(t => (
-                <span key={t} className="mx-8 inline-flex items-center gap-8 font-body text-sm uppercase tracking-[0.25em] text-[#5C5A56]">
-                  {t} <span className="text-[#C5A059]">✦</span>
+              {["Mangaluru", "Valencia", "Luxury Weddings", "Event Decor", "Sound & Light", "Entertainment", "Chauffeured Cars"].map(label => (
+                <span key={label} className="mx-8 inline-flex items-center gap-8 font-body text-sm uppercase tracking-[0.25em] text-[#5C5A56]">
+                  {copy === 0 ? label : <span data-repeat={label} className="before:content-[attr(data-repeat)]" />}
+                  <span className="text-[#C5A059]">✦</span>
                 </span>
               ))}
             </div>

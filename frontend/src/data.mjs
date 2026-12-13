@@ -17,69 +17,69 @@ export const CONTACT = {
 export const SERVICES = [
   {
     no: "01",
-    title: "Planning & Coordination",
-    desc: "We coordinate the ceremony, reception and vendor timings, from the first delivery to the last guest departure.",
+    title: "Wedding Planning & Coordination",
+    desc: "We plan the order of your wedding day with your family and suppliers. If the ceremony and reception take place at different venues, we allow time for travel, photos and a change of clothes.",
     intro:
       "Sit back and soak it all in. Our planners map every ritual, vendor and minute into a flawless timeline — so your only job on the big day is to celebrate while we run the show behind the scenes.",
     waText:
-      "Hi Golden Decor! I'm interested in your Planning & Coordination service. Could you share the details and availability?",
+      "Hi Golden Decor! I'm interested in your Wedding Planning & Coordination service. Could you share the details and availability?",
     images: [photos.tables, photos.lawnCeremony, photos.floralWelcome],
-    accent: "var(--gd-emerald)",
+    accentClass: "bg-[var(--gd-emerald)]",
   },
   {
     no: "02",
-    title: "Event Decor",
-    desc: "Choose flowers, mandap drapes, stage backdrops and table settings that suit your venue and guest count.",
+    title: "Stage & Event Decor",
+    desc: "We design the mandap, reception stage, entrance and tables around your venue. For a stage that will double as a family portrait backdrop, tell us how many people need to stand together.",
     intro:
       "Floral ceilings, draped mandaps and statement backdrops. We transform any venue into a world your guests will never forget from the very moment they walk in.",
     waText:
       "Hi Golden Decor! I'd love to discuss Event Decor for my celebration. What themes and packages do you offer?",
     images: [photos.roseMandap, photos.pastelCanopy, photos.blushStage],
-    accent: "var(--gd-fuchsia)",
+    accentClass: "bg-[var(--gd-fuchsia)]",
   },
   {
     no: "03",
-    title: "Concept & Designing",
-    desc: "A mood board brings together your colours, fabrics and flowers so you can picture each part of the celebration.",
+    title: "Concept Design",
+    desc: "Bring a fabric swatch, an invitation or a photo of a flower you love. We use these details to build a mood board that shows how the colours, textures and floral arrangements will work together.",
     intro:
       "Every celebration deserves its own signature. We craft a bespoke theme, colour palette and mood board designed entirely around your story — a look that is unmistakably yours.",
     waText:
       "Hi Golden Decor! I want a custom Concept & Design theme for my event. Can we talk through some ideas?",
     images: [photos.sailboat, photos.sunflowerHaldi, photos.marigoldCart],
-    accent: "var(--gd-marigold)",
+    accentClass: "bg-[var(--gd-marigold)]",
   },
   {
     no: "04",
     title: "Sound & Light",
-    desc: "We plan microphones, music and lighting for the mandap, entrances, speeches and dance floor.",
+    desc: "We plan microphones, music and lighting for the ceremony, speeches and dance floor. A warm wash across the stage keeps faces clear in photographs while coloured lights pick out the backdrop.",
     intro:
       "Immersive stage lighting, ambient washes and crystal-clear sound — engineered by our own technicians to set the perfect mood for every entrance, speech and first dance.",
     waText:
       "Hi Golden Decor! I'd like details on your Sound & Light setup for my event.",
     images: [photos.chandelier, photos.lanternWalkway, photos.candlelitLounge],
-    accent: "var(--gd-gold)",
+    accentClass: "bg-[var(--gd-gold)]",
   },
   {
     no: "05",
     title: "Entertainment",
-    desc: "Choose a DJ or live musicians and plan set times around the ceremony, dinner and your first dance.",
+    desc: "Choose a DJ or live musicians for your celebration. We work out when the performers need the stage, where to place their equipment and how to cue family dances and speeches.",
     intro:
       "Live performers, curated DJs and show-stopping acts. We program entertainment that keeps every guest — young and old — on their feet from the first beat to the last.",
     waText:
       "Hi Golden Decor! I'm looking for Entertainment options for my function. What acts can you arrange?",
     images: [photos.violin],
-    accent: "var(--gd-fuchsia)",
+    accentClass: "bg-[var(--gd-fuchsia)]",
   },
   {
     no: "06",
     title: "Luxury Cars with Drivers",
-    desc: "Arrange chauffeured cars for wedding arrivals, with floral details to match the ceremony.",
+    desc: "Plan your wedding arrival in a chauffeured car with flowers to match the ceremony. Share your pickup point, the venue entrance and any stops for photographs so we can coordinate the journey.",
     intro:
       "Arrive like royalty. Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless, comfortable transfers for you and your family.",
     waText:
       "Hi Golden Decor! I'm interested in your Luxury Cars with Drivers. Are they available on my date?",
     images: [],
-    accent: "var(--gd-emerald)",
+    accentClass: "bg-[var(--gd-emerald)]",
   },
 ];
 

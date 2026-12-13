@@ -8,11 +8,13 @@
 }
 
 /* Small, composited animations keep scrolling off the JavaScript thread. */
-@keyframes slide-in { from { transform: translateX(var(--from)); } }
+@keyframes slide-in { from { transform: translateX(var(--from, 100%)); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(40px); } }
 @keyframes reveal { from { opacity: 0; scale: .85; } }
 @keyframes drift { to { transform: translateX(-100%); } }
 
+.gd-glow { background: radial-gradient(circle, #ead39c 0%, rgba(240,148,31,.25) 45%, transparent 70%); }
+.gd-slide[data-direction="backward"] { --from: -100%; }
 .gd-slide { animation: slide-in .95s cubic-bezier(.76, 0, .24, 1); }
 @media (prefers-reduced-motion: no-preference) {
   .gd-arrive { animation: arrive .8s cubic-bezier(.22, 1, .36, 1); }

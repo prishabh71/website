@@ -33,14 +33,7 @@ function ServiceCover({ service, thumbnail = false }) {
 
 export const Services = () => {
   const [active, setActive] = useState(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
   const [selected, setSelected] = useState(null);
-
-  const onMove = (e) => {
-    if (active === null) return;
-    const bounds = e.currentTarget.getBoundingClientRect();
-    setPos({ x: e.clientX - bounds.left, y: e.clientY - bounds.top });
-  };
 
   const s = selected !== null ? SERVICES[selected] : null;
 
@@ -56,16 +49,16 @@ export const Services = () => {
               </span>
             </div>
             <h2 className="font-heading text-4xl font-light leading-[1.05] tracking-tight text-[#1A1918] sm:text-5xl lg:text-6xl">
-              Six crafts, <span className="italic text-gradient-gold">one</span> seamless celebration.
+              Wedding services for your <span className="italic text-gradient-gold">celebration.</span>
             </h2>
           </div>
           <p className="font-body text-base leading-relaxed text-[#5C5A56] lg:col-span-4">
-            Tap any service to see photos, a quick intro and message us on WhatsApp.
+            Choose a service to see our work. You can send Golden Decor a WhatsApp message about your date, venue and guest count directly from each service.
           </p>
         </div>
 
         {/* Interactive list */}
-        <div className="relative" onMouseMove={onMove} data-testid="services-list">
+        <div data-testid="services-list">
           {SERVICES.map((svc, i) => (
             <article
               key={svc.no}
@@ -97,30 +90,20 @@ export const Services = () => {
                 />
               </span>
               {/* Keep the summary visible on desktop alongside the hover preview. */}
-              <div className="col-span-12 mt-4 flex items-center gap-4 lg:col-span-9 lg:col-start-2 lg:mt-0">
-                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl lg:hidden">
+              <div className="col-span-12 mt-1 items-center gap-4 sm:mt-4 sm:flex lg:col-span-8 lg:col-start-2 lg:mt-0">
+                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl max-sm:float-left max-sm:mb-2 max-sm:mr-4 max-[420px]:w-20 lg:hidden">
                   <ServiceCover service={svc} thumbnail />
                 </div>
                 <p className="font-body text-sm leading-relaxed text-[#5C5A56] lg:text-base">{svc.desc}</p>
               </div>
+              {/* Anchor the hover photo beside its row so it never obscures the text. */}
+              {active === i && (
+                <div className="gd-preview pointer-events-none absolute right-[6%] top-1/2 z-20 hidden h-52 w-40 -translate-y-1/2 overflow-hidden rounded-[999px_999px_16px_16px] border border-[#C5A059]/40 shadow-xl lg:block xl:h-60 xl:w-48">
+                  <ServiceCover service={svc} />
+                </div>
+              )}
             </article>
           ))}
-
-          {/* Floating cursor image (desktop hover) */}
-          {active !== null && (
-            <div
-              key={active}
-              style={{ left: pos.x, top: pos.y }}
-              className="pointer-events-none absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
-            >
-              <div className="gd-preview h-72 w-56 overflow-hidden rounded-[999px_999px_16px_16px] border border-[#C5A059]/40 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                <ServiceCover service={SERVICES[active]} />
-              </div>
-              <p className="mt-3 max-w-[14rem] text-center font-body text-xs leading-relaxed text-[#5C5A56]">
-                Tap to view details
-              </p>
-            </div>
-          )}
         </div>
       </div>
 
@@ -169,7 +152,7 @@ export const Services = () => {
                 >
                   {s.title}
                 </DialogTitle>
-                <div className="mt-3 h-px w-16" style={{ backgroundColor: s.accent }} />
+                <div className={`mt-3 h-px w-16 ${s.accentClass}`} />
                 <p className="mt-5 font-body text-base leading-relaxed text-[#5C5A56]">{s.intro}</p>
 
                 <a

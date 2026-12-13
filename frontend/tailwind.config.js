@@ -1,8 +1,12 @@
+const { COLLECTIONS } = require("./src/photos.mjs");
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    darkMode: ["class"],
-    content: [
-    "./src/**/*.{js,mjs,jsx,ts,tsx}",
+  darkMode: ["class"],
+  content: [
+    "./src/*.{js,mjs,jsx,ts,tsx}",
+    "./src/components/*.{js,jsx,ts,tsx}",
+    "./src/components/ui/dialog.jsx",
     "./public/index.html"
   ],
   theme: {
@@ -78,5 +82,14 @@ module.exports = {
       }
     }
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // Derive a shared rule for each frame size from the gallery catalogue.
+    function galleryFrames({ addBase }) {
+      const frames = COLLECTIONS.flatMap(group => group.photos);
+      addBase(Object.fromEntries(frames.map(({ width, height }) => [
+        `[data-frame="${width}x${height}"]`, { "--ratio": String(width / height) }
+      ])));
+    },
+  ],
 };

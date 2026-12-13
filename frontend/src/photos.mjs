@@ -101,7 +101,7 @@ export const COLLECTIONS = [
 ];
 
 export const GALLERY = [
-  { ...photos.beachfront, span: "md:col-span-12", h: "w-full aspect-[3/2] md:aspect-[2/1]", position: "center 75%" },
+  { ...photos.beachfront, span: "md:col-span-12", h: "w-full aspect-[3/2] md:aspect-[2/1]", positionClass: "object-[center_75%]" },
   { ...photos.garden, span: "md:col-span-7 md:row-span-2", h: "h-[420px] md:h-full" },
   { ...photos.ivory, span: "md:col-span-5", h: "h-[300px]" },
   { ...photos.entrance, span: "md:col-span-5", h: "h-[300px]" },

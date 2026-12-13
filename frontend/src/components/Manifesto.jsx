@@ -1,18 +1,18 @@
 const CHAPTERS = [
   {
     no: "01",
-    title: "Start with your traditions.",
-    body: "Tell us about your rituals, your favourite colours and the people who will join you on stage. We use those details to plan the seating, the flowers and the way you’ll make your entrance.",
+    title: "Your ceremony, your traditions.",
+    body: "Tell us about your rituals, your favourite colours and the people who will join you on stage. We use those details to plan the seating, the flowers and the way you’ll make your entrance. If parents or grandparents will join you for a blessing, we can keep a short, clear path from their seats to the mandap.",
   },
   {
     no: "02",
-    title: "Make the most of the view.",
-    body: "A seaside mandap can frame the horizon with a few stems of white flowers. In a large hall, a canopy of warm lights can bring the tables and stage together. We design around the space you’ve chosen.",
+    title: "Let the venue guide the design.",
+    body: "A seaside mandap can frame the horizon with a few stems of white flowers. In a large hall, a canopy of warm lights can bring the tables and stage together. When you visit the venue, take a photo from the doorway and another from the back row. Those two views help us decide how high the flowers should sit and where you’ll need extra light.",
   },
   {
     no: "03",
-    title: "Plan the changes between events.",
-    body: "As the ceremony gives way to the reception, our team coordinates the flowers, sound checks, lighting and car arrivals. Your family knows where to be and when to be there.",
+    title: "From ceremony to reception.",
+    body: "As the ceremony gives way to the reception, our team coordinates the flowers, sound checks, lighting and car arrivals. For example, if you want to reuse the ceremony flowers on the stage, we’ll first check which arrangements can move and how much time the change will take. Your family can stay with the guests while the room is prepared.",
   },
 ];
 
@@ -72,7 +72,7 @@ export const Manifesto = () => {
                   i === CHAPTERS.length - 1 ? "border-b" : ""
                 }`}
               >
-                <span className="font-heading text-6xl font-light text-transparent lg:text-8xl" style={{ WebkitTextStroke: "1px #C5A059" }}>
+                <span className="font-heading text-6xl font-light text-transparent lg:text-8xl [-webkit-text-stroke:1px_#C5A059]">
                   {c.no}
                 </span>
                 <div className="flex-1">
