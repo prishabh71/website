@@ -1,3 +1,5 @@
+import { photos } from "./photos";
+
 export const CONTACT = {
   phones: ["+91 99023 10141", "+91 89710 06663"],
   phonesRaw: ["919902310141", "918971006663"],
@@ -20,12 +22,7 @@ export const SERVICES = [
       "Sit back and soak it all in. Our planners map every ritual, vendor and minute into a flawless timeline — so your only job on the big day is to celebrate while we run the show behind the scenes.",
     waText:
       "Hi Golden Decor! I'm interested in your Planning & Coordination service. Could you share the details and availability?",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-    images: [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [photos.tables, photos.entrance],
     accent: "var(--gd-emerald)",
   },
   {
@@ -36,12 +33,7 @@ export const SERVICES = [
       "Floral ceilings, draped mandaps and statement backdrops. We transform any venue into a world your guests will never forget from the very moment they walk in.",
     waText:
       "Hi Golden Decor! I'd love to discuss Event Decor for my celebration. What themes and packages do you offer?",
-    image:
-      "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-    images: [
-      "/decor/palm.jpeg",
-      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [photos.backwater, photos.ivory],
     accent: "var(--gd-fuchsia)",
   },
   {
@@ -52,12 +44,7 @@ export const SERVICES = [
       "Every celebration deserves its own signature. We craft a bespoke theme, colour palette and mood board designed entirely around your story — a look that is unmistakably yours.",
     waText:
       "Hi Golden Decor! I want a custom Concept & Design theme for my event. Can we talk through some ideas?",
-    image:
-      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-    images: [
-      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-      "https://images.unsplash.com/photo-1478146896981-b80fe463b330?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [photos.sailboat, photos.garden],
     accent: "var(--gd-marigold)",
   },
   {
@@ -68,12 +55,7 @@ export const SERVICES = [
       "Immersive stage lighting, ambient washes and crystal-clear sound — engineered by our own technicians to set the perfect mood for every entrance, speech and first dance.",
     waText:
       "Hi Golden Decor! I'd like details on your Sound & Light setup for my event.",
-    image:
-      "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-    images: [
-      "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [photos.chandelier, photos.courtyard],
     accent: "var(--gd-gold)",
   },
   {
@@ -84,12 +66,7 @@ export const SERVICES = [
       "Live performers, curated DJs and show-stopping acts. We program entertainment that keeps every guest — young and old — on their feet from the first beat to the last.",
     waText:
       "Hi Golden Decor! I'm looking for Entertainment options for my function. What acts can you arrange?",
-    image:
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-    images: [
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [photos.violin],
     accent: "var(--gd-fuchsia)",
   },
   {
@@ -100,12 +77,7 @@ export const SERVICES = [
       "Arrive like royalty. Chauffeur-driven premium cars, elegantly adorned, for grand entrances and effortless, comfortable transfers for you and your family.",
     waText:
       "Hi Golden Decor! I'm interested in your Luxury Cars with Drivers. Are they available on my date?",
-    image:
-      "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    images: [
-      "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?crop=entropy&cs=srgb&fm=jpg&q=85&w=900",
-    ],
+    images: [],
     accent: "var(--gd-emerald)",
   },
 ];
@@ -113,87 +85,31 @@ export const SERVICES = [
 export const waLink = (text) =>
   `https://wa.me/${CONTACT.phonesRaw[0]}?text=${encodeURIComponent(text)}`;
 
-export const GALLERY = [
-  {
-    src: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-    label: "Floral Ceiling",
-    span: "md:col-span-7 md:row-span-2",
-    h: "h-[420px] md:h-full",
-  },
-  {
-    src: "https://images.pexels.com/photos/13156145/pexels-photo-13156145.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    label: "The Mandap",
-    span: "md:col-span-5",
-    h: "h-[300px] md:h-[300px]",
-  },
-  {
-    src: "https://images.pexels.com/photos/13044866/pexels-photo-13044866.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    label: "Grand Arrival",
-    span: "md:col-span-5",
-    h: "h-[300px] md:h-[300px]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
-    label: "Ceremony Stage",
-    span: "md:col-span-4",
-    h: "h-[320px]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
-    label: "Sound & Light",
-    span: "md:col-span-4",
-    h: "h-[320px]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
-    label: "Tablescapes",
-    span: "md:col-span-4",
-    h: "h-[320px]",
-  },
-  {
-    src: "/decor/maroon.webp",
-    label: "Mehndi Backdrop",
-    span: "md:col-span-6",
-    h: "h-[520px]",
-  },
-  {
-    src: "/decor/palm.jpeg",
-    label: "Backwater Mandap",
-    span: "md:col-span-6",
-    h: "h-[520px]",
-  },
-];
+export const WEDDING_FILM = {
+  src: "/videos/wedding-highlights.mp4",
+  poster: photos.chandelier.src,
+  title: "Wedding Highlights",
+};
 
 export const VIDEOS = [
   {
     src: "/videos/candles.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+    poster: photos.lounge.preview,
     title: "Candlelit Romance",
     tag: "Decor",
   },
   {
-    src: "/videos/bokeh.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1558620013-a08999547a36?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
-    title: "Golden Ambience",
-    tag: "Sound & Light",
-  },
-  {
     src: "/videos/bouquet.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1744805624954-a6686543c3ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000",
+    poster: photos.garden.src,
     title: "Floral Detailing",
     tag: "Concept",
   },
 ];
 
-export const HERO_VIDEO = "/videos/candles.mp4";
-
 export const HERO_IMAGES = [
-  "/hero/h1b.jpeg",
-  "/hero/h1.jpeg",
-  "/hero/h5.webp",
-  "/hero/h2.jpeg",
+  photos.seafront.src,
+  photos.garden.src,
+  photos.ivory.src,
+  photos.courtyard.src,
   "/hero/h4.webp",
 ];

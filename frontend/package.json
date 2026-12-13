@@ -65,6 +65,7 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
+    "postbuild": "mkdir -p build/gallery && cp build/index.html build/gallery/index.html",
     "test": "craco test"
   },
   "browserslist": {

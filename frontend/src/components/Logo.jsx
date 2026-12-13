@@ -1,7 +1,7 @@
-export const Logo = ({ dark = false, className = "" }) => {
+export const Logo = ({ dark = false, href = "#top", className = "" }) => {
   return (
     <a
-      href="#top"
+      href={href}
       data-testid="brand-logo"
       className={`group inline-flex items-center gap-3 ${className}`}
     >

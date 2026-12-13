@@ -1,1 +1,8 @@
 .App { position: relative; overflow-x: hidden; }
+
+/* Give photos in a row the same height without cropping the original frames. */
+.gallery-photo {
+  aspect-ratio: var(--ratio);
+  flex: var(--ratio) 1 calc(var(--ratio) * min(48vw, 290px));
+  max-width: calc(var(--ratio) * 680px);
+}

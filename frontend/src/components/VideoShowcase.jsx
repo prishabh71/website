@@ -1,7 +1,50 @@
 import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause } from "lucide-react";
-import { VIDEOS } from "../data";
+import { VIDEOS, WEDDING_FILM } from "../data";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
+
+function WeddingFilm() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          data-testid="video-card-0"
+          aria-label={`Play ${WEDDING_FILM.title}`}
+          className="group relative h-[360px] overflow-hidden rounded-2xl border border-white/10 text-left md:col-span-6 md:row-span-2 md:h-[520px]"
+        >
+          <img
+            src={WEDDING_FILM.poster}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <span className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-6">
+            <span>
+              <span className="block font-body text-[10px] uppercase tracking-[0.3em] text-[#EAD39C]">Wedding Film</span>
+              <span className="block font-heading text-2xl">{WEDDING_FILM.title}</span>
+            </span>
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-black/30 transition-colors group-hover:bg-[#C5A059] group-hover:text-black">
+              <Play size={18} />
+            </span>
+          </span>
+        </button>
+      </DialogTrigger>
+      <DialogContent aria-describedby={undefined} className="max-w-[min(96vw,1100px)] gap-3 border-0 bg-[#1A1918] p-3 text-white">
+        <DialogTitle className="px-2 font-heading text-xl">{WEDDING_FILM.title}</DialogTitle>
+        <video
+          src={WEDDING_FILM.src}
+          poster={WEDDING_FILM.poster}
+          className="aspect-video max-h-[75dvh] w-full"
+          controls
+          autoPlay
+          playsInline
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 const VideoCard = ({ v, index }) => {
   const ref = useRef(null);
@@ -45,9 +88,7 @@ const VideoCard = ({ v, index }) => {
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       data-testid={`video-card-${index}`}
-      className={`group relative overflow-hidden rounded-2xl border border-[#FCFBF8]/10 ${
-        index === 0 ? "md:col-span-6 md:row-span-2 h-[360px] md:h-[520px]" : "md:col-span-6 h-[250px]"
-      }`}
+      className="group relative h-[250px] overflow-hidden rounded-2xl border border-[#FCFBF8]/10 md:col-span-6"
     >
       <video
         ref={ref}
@@ -58,7 +99,7 @@ const VideoCard = ({ v, index }) => {
         loop
         playsInline
         preload="none"
-        className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform [transition-duration:900ms] group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
@@ -104,8 +145,9 @@ export const VideoShowcase = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 lg:gap-6">
+          <WeddingFilm />
           {VIDEOS.map((v, i) => (
-            <VideoCard key={i} v={v} index={i} />
+            <VideoCard key={v.src} v={v} index={i + 1} />
           ))}
         </div>
       </div>

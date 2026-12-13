@@ -1,6 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { GALLERY } from "../data";
+import { GALLERY } from "../photos";
 
 const Tile = ({ item, index }) => {
   const ref = useRef(null);
@@ -17,12 +18,14 @@ const Tile = ({ item, index }) => {
       data-testid={`gallery-tile-${index}`}
       className={`group relative overflow-hidden rounded-2xl ${item.span} ${item.h}`}
     >
-      <motion.img
-        src={item.src}
-        alt={item.label}
-        style={{ y }}
-        className="h-[116%] w-full scale-105 object-cover transition-transform duration-[900ms] ease-out group-hover:scale-100"
-      />
+      <motion.div style={{ y }} className="absolute inset-x-0 -top-[10%] h-[120%]">
+        <img
+          src={item.preview}
+          loading="lazy"
+          alt={item.label}
+          className="h-full w-full scale-105 object-cover transition-transform ease-out [transition-duration:900ms] group-hover:scale-100"
+        />
+      </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
       <div className="absolute bottom-5 left-5 flex items-center gap-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         <span className="h-px w-8 bg-[#EAD39C]" />
@@ -59,6 +62,11 @@ export const Gallery = () => {
           {GALLERY.map((item, i) => (
             <Tile key={i} item={item} index={i} />
           ))}
+        </div>
+        <div className="mt-12 flex justify-center">
+          <a href="/gallery/" className="inline-flex items-center gap-4 rounded-full bg-[#1A1918] px-8 py-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#FCFBF8] transition-colors hover:bg-[#785922]">
+            More Photos <ArrowUpRight size={18} className="text-[#EAD39C]" />
+          </a>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { GalleryPage } from "./components/GalleryPage";
 import { useEffect } from "react";
 import "@/App.css";
 import Lenis from "@studio-freight/lenis";
@@ -13,6 +14,19 @@ import { Contact } from "@/components/Contact";
 import { WhatsAppFAB } from "@/components/WhatsAppFAB";
 
 function App() {
+  if (["/gallery", "/gallery/"].includes(window.location.pathname)) {
+    return <GalleryPage />;
+  }
+  return <HomePage />;
+}
+
+function HomePage() {
+  useEffect(() => {
+    if (window.location.hash === "#gallery") {
+      document.getElementById("gallery")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
