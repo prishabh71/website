@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowDownRight, Play, Pause } from "lucide-react";
 import { HERO_IMAGES, CONTACT } from "../data";
+import { photos } from "../photos";
 
 const line = {
   hidden: { y: "110%" },
@@ -31,6 +32,7 @@ export const Hero = () => {
   const [dir, setDir] = useState(1);
   const [playing, setPlaying] = useState(true);
   const len = HERO_IMAGES.length;
+  const isBeachfront = HERO_IMAGES[idx] === photos.beachfront.src;
   const touch = useRef({ x: 0, y: 0 });
 
   // Preload all hero images once for smooth, instant transitions
@@ -90,7 +92,9 @@ export const Hero = () => {
             animate="center"
             exit="exit"
             transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
-            className="absolute inset-0 h-full w-full object-cover"
+            className={`absolute inset-0 h-full w-full object-cover ${
+              isBeachfront ? "max-sm:top-auto max-sm:h-[200%] max-sm:object-[48%_bottom]" : ""
+            }`}
             draggable={false}
             decoding="async"
             fetchPriority="high"
@@ -100,7 +104,11 @@ export const Hero = () => {
         {/* Keep the headline legible while leaving the photo visible beside it. */}
         <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#FCFBF8]/95 via-[#FCFBF8]/55 via-40% to-[#FCFBF8]/10 to-85%" />
         <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
-        <div className="absolute inset-0 sm:hidden bg-gradient-to-b from-[#FCFBF8]/85 via-[#FCFBF8]/75 via-35% to-[#FCFBF8]/15 to-70%" />
+        <div
+          className={`absolute inset-0 sm:hidden bg-gradient-to-b from-[#FCFBF8]/85 via-[#FCFBF8]/75 via-35% to-[#FCFBF8]/15 to-70% motion-safe:transition-opacity duration-700 ${
+            isBeachfront ? "opacity-80" : ""
+          }`}
+        />
         <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] to-transparent to-25%" />
       </div>
 
