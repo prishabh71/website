@@ -20,9 +20,14 @@ const Tile = ({ item, index }) => {
     >
       <motion.div style={{ y }} className="absolute inset-x-0 -top-[10%] h-[120%]">
         <img
-          src={item.preview}
+          src={item.src}
+          srcSet={item.srcSet}
+          sizes="auto, 100vw"
+          width={item.width}
+          height={item.height}
           loading="lazy"
           alt={item.label}
+          style={{ objectPosition: item.position }}
           className="h-full w-full scale-105 object-cover transition-transform ease-out [transition-duration:900ms] group-hover:scale-100"
         />
       </motion.div>

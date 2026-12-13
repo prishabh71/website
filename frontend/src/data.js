@@ -22,7 +22,7 @@ export const SERVICES = [
       "Sit back and soak it all in. Our planners map every ritual, vendor and minute into a flawless timeline — so your only job on the big day is to celebrate while we run the show behind the scenes.",
     waText:
       "Hi Golden Decor! I'm interested in your Planning & Coordination service. Could you share the details and availability?",
-    images: [photos.tables, photos.entrance],
+    images: [photos.tables, photos.lawnCeremony, photos.floralWelcome],
     accent: "var(--gd-emerald)",
   },
   {
@@ -33,7 +33,7 @@ export const SERVICES = [
       "Floral ceilings, draped mandaps and statement backdrops. We transform any venue into a world your guests will never forget from the very moment they walk in.",
     waText:
       "Hi Golden Decor! I'd love to discuss Event Decor for my celebration. What themes and packages do you offer?",
-    images: [photos.backwater, photos.ivory],
+    images: [photos.roseMandap, photos.pastelCanopy, photos.blushStage],
     accent: "var(--gd-fuchsia)",
   },
   {
@@ -44,7 +44,7 @@ export const SERVICES = [
       "Every celebration deserves its own signature. We craft a bespoke theme, colour palette and mood board designed entirely around your story — a look that is unmistakably yours.",
     waText:
       "Hi Golden Decor! I want a custom Concept & Design theme for my event. Can we talk through some ideas?",
-    images: [photos.sailboat, photos.garden],
+    images: [photos.sailboat, photos.sunflowerHaldi, photos.marigoldCart],
     accent: "var(--gd-marigold)",
   },
   {
@@ -55,7 +55,7 @@ export const SERVICES = [
       "Immersive stage lighting, ambient washes and crystal-clear sound — engineered by our own technicians to set the perfect mood for every entrance, speech and first dance.",
     waText:
       "Hi Golden Decor! I'd like details on your Sound & Light setup for my event.",
-    images: [photos.chandelier, photos.courtyard],
+    images: [photos.chandelier, photos.lanternWalkway, photos.candlelitLounge],
     accent: "var(--gd-gold)",
   },
   {
@@ -107,9 +107,10 @@ export const VIDEOS = [
 ];
 
 export const HERO_IMAGES = [
-  photos.seafront.src,
+  photos.beachfront.src,
   photos.garden.src,
   photos.ivory.src,
+  photos.seafront.src,
   photos.courtyard.src,
   "/hero/h4.webp",
 ];

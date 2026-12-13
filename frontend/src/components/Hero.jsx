@@ -97,12 +97,11 @@ export const Hero = () => {
             style={{ willChange: "transform" }}
           />
         </AnimatePresence>
-        {/* Desktop wash: elegant left-to-right gradient */}
-        <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#FCFBF8]/92 via-[#FCFBF8]/45 to-[#FCFBF8]/10" />
+        {/* Keep the headline legible while leaving the photo visible beside it. */}
+        <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#FCFBF8]/95 via-[#FCFBF8]/55 via-40% to-[#FCFBF8]/10 to-85%" />
         <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-[#FCFBF8] via-transparent to-transparent" />
-        {/* Mobile wash: stronger dim + bottom fade so bold text is clearly readable over the photo */}
-        <div className="absolute inset-0 sm:hidden bg-[rgba(252,251,248,0.82)]" />
-        <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] via-[#FCFBF8]/62 to-[#FCFBF8]/48" />
+        <div className="absolute inset-0 sm:hidden bg-gradient-to-b from-[#FCFBF8]/85 via-[#FCFBF8]/75 via-35% to-[#FCFBF8]/15 to-70%" />
+        <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#FCFBF8] to-transparent to-25%" />
       </div>
 
       {/* soft radial festive glow */}
@@ -178,7 +177,7 @@ export const Hero = () => {
         </div>
 
         {/* Slide controls */}
-        <div className="mt-12 flex items-center justify-between">
+        <div className="mt-12 flex items-center gap-6">
           <div className="flex items-center gap-2" data-testid="hero-slide-dots">
             {HERO_IMAGES.map((_, i) => (
               <button

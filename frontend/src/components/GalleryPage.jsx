@@ -34,7 +34,7 @@ function PhotoGroup({ collection, onView }) {
             <img
               src={photo.preview}
               srcSet={photo.srcSet}
-              sizes="(min-width: 1240px) 620px, (min-width: 768px) 50vw, 100vw"
+              sizes="auto, (min-width: 1240px) 620px, (min-width: 768px) 50vw, 100vw"
               alt={photo.label}
               width={photo.width}
               height={photo.height}
